@@ -191,7 +191,19 @@ MonoBehaviour:
     m_ActionId: ad19dd7d-2b7d-4400-8464-6d4ebd3e4a3f
     m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7681257918587061202}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 49092f72-73d1-4249-b01f-b18c1cb4217c
     m_ActionName: 'Player/Attack[/Mouse/leftButton]'
   - m_PersistentCalls:
