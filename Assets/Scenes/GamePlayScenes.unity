@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 234785679}
   - component: {fileID: 234785678}
   - component: {fileID: 234785677}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ForestMap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22128,7 +22128,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.753, y: -0.093, z: -10}
+  m_LocalPosition: {x: -2.16, y: -0.07, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -102014,43 +102014,13 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 1, y: -1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 2, y: -1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 3, y: -1, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 11
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - serializedVersion: 2
     m_RefCount: 942
     m_Data: {fileID: 11400000, guid: 49d513e4652b0b84b8a5a69a5bfc4559, type: 2}
   - serializedVersion: 2
-    m_RefCount: 58
+    m_RefCount: 55
     m_Data: {fileID: 11400000, guid: f113b9c461301904f8cce40118807160, type: 2}
   - serializedVersion: 2
     m_RefCount: 126
@@ -102120,14 +102090,14 @@ Tilemap:
     m_RefCount: 12
     m_Data: {fileID: -1486516783, guid: fff145ba8cf390541a7e852f6c9e6ba9, type: 3}
   - serializedVersion: 2
-    m_RefCount: 58
+    m_RefCount: 55
     m_Data: {fileID: -173712762, guid: fff145ba8cf390541a7e852f6c9e6ba9, type: 3}
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: -807431528, guid: fff145ba8cf390541a7e852f6c9e6ba9, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 7976
+    m_RefCount: 7973
     m_Data:
       e00: 1
       e01: 0
@@ -102147,7 +102117,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 7976
+    m_RefCount: 7973
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -102415,7 +102385,7 @@ Transform:
   m_GameObject: {fileID: 1257669777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.753, y: -0.093, z: -10}
+  m_LocalPosition: {x: -2.16, y: -0.07, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -102432,6 +102402,7 @@ GameObject:
   - component: {fileID: 1826195507}
   - component: {fileID: 1826195508}
   - component: {fileID: 1826195509}
+  - component: {fileID: 1826195510}
   m_Layer: 0
   m_Name: BG2
   m_TagString: Untagged
@@ -102528,6 +102499,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxEffect
   cam: {fileID: 519420031}
   followTarget: {fileID: 1901275646}
+--- !u!95 &1826195510
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826195506}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b43da618a4d833b4b98470b44c7fe98d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1901275646 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7426111112283012913, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
@@ -102652,17 +102645,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7307676526744826558, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
-      propertyPath: m_GravityScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7426111112283012913, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.753
+      value: -2.16
       objectReference: {fileID: 0}
     - target: {fileID: 7426111112283012913, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.093
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 7426111112283012913, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_LocalPosition.z
@@ -102721,13 +102710,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 14707764658423672, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+      propertyPath: casttFilter.useLayerMask
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3859300158901762112, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.285
+      value: -8.59
       objectReference: {fileID: 0}
     - target: {fileID: 3859300158901762112, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.518
+      value: -0.48
       objectReference: {fileID: 0}
     - target: {fileID: 3859300158901762112, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: m_LocalPosition.z
