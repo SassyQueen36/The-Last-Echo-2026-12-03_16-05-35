@@ -139,8 +139,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   walkSpeed: 5
   runSpeed: 7
-  airWalkSpeed: 3
-  jumpImpulse: 10
+  airWalkSpeed: 6
+  jumpImpulse: 8
   slideDuration: 0.6
   slideCooldown: 1
   _isMoving: 0
