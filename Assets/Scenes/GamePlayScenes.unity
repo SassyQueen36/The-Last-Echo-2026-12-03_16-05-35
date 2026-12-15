@@ -102284,6 +102284,28 @@ Transform:
   - {fileID: 724020585}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1086521045 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+  m_PrefabInstance: {fileID: 7161529326720179963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1086521046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086521045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfdfb10a7187f64449d5f52cfdea11ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  _maxHealth: 100
+  _health: 100
+  _isAlive: 1
+  isInvicible: 0
+  invincibilityTime: 0.25
 --- !u!1 &1257669777
 GameObject:
   m_ObjectHideFlags: 0
@@ -102761,7 +102783,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1086521046}
   m_SourcePrefab: {fileID: 100100000, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
