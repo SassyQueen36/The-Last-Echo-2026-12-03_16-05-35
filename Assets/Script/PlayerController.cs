@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions),typeof(Damageable))]
 public class PlayerController : MonoBehaviour
 {
     public float walkSpeed = 5f; // velocità del pg
@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     public float jumpImpulse = 10f; // forza del salto
     public float slideDuration = 0.6f; // durata della scivolata in secondi
     public float slideCooldown = 1.0f; // tempo di attesa prima di poter scivolare di nuovo
+    Damageable damageable;
     Touching_Directions touchingD;
 
     Vector2 moveInput;
@@ -126,13 +127,18 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
+        damageable= GetComponent<Damageable>();
     }
 
     private void FixedUpdate()
     {
-        // setto la velocità
-        rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
+        if (!damageable.isHit)
+        {
+            // setto la velocità
+            rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
+        }
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
+
     }
 
     // metodo per azionare un movimento del pg
@@ -230,5 +236,9 @@ public class PlayerController : MonoBehaviour
             return animator.GetBool(AnimationStrings.canMove);
 
         }
+    }
+    public void onHit(int damage, Vector2 knockback)
+    {
+        rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
     }
 }

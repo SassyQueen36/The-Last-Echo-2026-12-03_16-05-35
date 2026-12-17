@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Damageable : MonoBehaviour
    
 {  
+
+    public UnityEvent<int, Vector2> damageableHit;
     Animator animator;
     
     // vita totale per mostrarla nell'inspector
@@ -47,6 +50,21 @@ public class Damageable : MonoBehaviour
     private float timeSinceHit=0;
     [SerializeField]
     private float invincibilityTime=0.25f;
+  public  bool isHit
+    {
+        get {
+            return  animator.GetBool(AnimationStrings.isHit);
+
+        }
+
+       private set
+        {
+            animator.SetBool(AnimationStrings.isHit, value);
+
+        }
+
+
+    }
 
     public bool IsAlive
     {
@@ -71,28 +89,37 @@ public class Damageable : MonoBehaviour
     {
         if (isInvicible)
         {
-            if(timeSinceHit> invincibilityTime)
+            if (timeSinceHit > invincibilityTime)
             {
                 // se il timer dell'invicibilità è maggiore del limite allora farlo tornare hittable
                 isInvicible = false;
                 timeSinceHit = 0;
+                isHit = false;
             }
-            timeSinceHit += Time.deltaTime;
+            else
+            {
+                timeSinceHit += Time.deltaTime;
+            }
         }
-        Hit(10);
     }
 
-    public void Hit(int damage)
+    public bool Hit(int damage, Vector2 knockBack)
     {
         if (IsAlive && !isInvicible)
         {
-            Health-= damage;
+            Health -= damage;
             isInvicible = true;
 
+            // fai la notify agli altri componenti che è stato colpito e mandalo al contraccolpo
+            // il punto interrogativo serve a capire se conosciamo o meno 
+            isHit = true;
+            damageableHit?.Invoke(damage, knockBack);
 
+            return true;
         }
-
+        //impossibile colpire
+        return false;
     }
 
-    
+
 }
