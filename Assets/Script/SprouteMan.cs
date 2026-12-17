@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions), typeof(Damageable))]
 public class SprouteMan : MonoBehaviour
-{   
+{
     // variabile di camminata
     public float walkSpeed = 3f;
     public float walkStopRate = 0.6f;
@@ -12,39 +12,45 @@ public class SprouteMan : MonoBehaviour
     // riferimento al rigid body per poter settare la velocity
     Rigidbody2D rb;
     Touching_Directions td;
+    Damageable damageable;
     // cosi il nemico cambierà direzione dx e sx
-    public enum WalkableDirection{Right, Left};
+    public enum WalkableDirection { Right, Left };
     private WalkableDirection _walkDirection;
     private Vector2 walkDVector = Vector2.right;
 
-    public WalkableDirection CurrentWalkDirection 
+    public WalkableDirection CurrentWalkDirection
     {
-        get {return _walkDirection;}
-        set { 
+        get { return _walkDirection; }
+        set
+        {
             // controllo la direzione del personaggio
-            if(_walkDirection != value)
+            if (_walkDirection != value)
             {
                 // in quel caso flippiamo la direzione
                 gameObject.transform.localScale = new Vector2(gameObject.transform.localScale.x * -1, gameObject.transform.localScale.y);
-                if(value == WalkableDirection.Right)
+                if (value == WalkableDirection.Right)
                 {
                     walkDVector = Vector2.right;
 
-                } else if (value == WalkableDirection.Left)
+                }
+                else if (value == WalkableDirection.Left)
                 {
                     walkDVector = Vector2.left;
                 }
             }
-            
-            
-            _walkDirection = value; }
+
+
+            _walkDirection = value;
+        }
     }
     public bool _hasTarget = false; // ovviamente sarà false di default
-    public bool HasTarget {
+    public bool HasTarget
+    {
         get
         {
             return _hasTarget;
-        } private set
+        }
+        private set
         {
             _hasTarget = value;
             animator.SetBool(AnimationStrings.hasTarget, value);
@@ -66,6 +72,7 @@ public class SprouteMan : MonoBehaviour
         // salviamo il componente della direzio ne in cui tocchiamo con il nemico
         td = GetComponent<Touching_Directions>();
         animator = GetComponent<Animator>();
+        damageable = GetComponent<Damageable>();
 
         if (transform.localScale.x < 0)
         {
@@ -91,26 +98,37 @@ public class SprouteMan : MonoBehaviour
             // flippo la direzione
             FlipDirection();
         }
-        if(CanMove)
-            // settiamo la velocity
-            rb.linearVelocity = new Vector2(walkSpeed * walkDVector.x, rb.linearVelocity.y);
-        else 
-            rb.linearVelocity = new Vector2(Mathf.Lerp(rb.linearVelocity.x, 0, walkStopRate), rb.linearVelocity.y);
+        if (!damageable.isHit)
+        {
+            if (CanMove)
+                // settiamo la velocity
+                rb.linearVelocity = new Vector2(walkSpeed * walkDVector.x, rb.linearVelocity.y);
+            else
+                rb.linearVelocity = new Vector2(Mathf.Lerp(rb.linearVelocity.x, 0, walkStopRate), rb.linearVelocity.y);
+        }
     }
 
     private void FlipDirection()
     {
         // controlliamo la direzione 
-        if(CurrentWalkDirection == WalkableDirection.Right)
+        if (CurrentWalkDirection == WalkableDirection.Right)
         {
             CurrentWalkDirection = WalkableDirection.Left; // la flippo verso sx
-        } else if ( CurrentWalkDirection == WalkableDirection.Left)
+        }
+        else if (CurrentWalkDirection == WalkableDirection.Left)
         {
             CurrentWalkDirection = WalkableDirection.Right; // la flippo a dx
-        } else
+        }
+        else
         {
             Debug.LogError("Direzione di camminata non settata");
         }
     }
 
+
+    public void OnHit(int damage, Vector2 knockback)
+    {
+        rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
+
+    }
 }
