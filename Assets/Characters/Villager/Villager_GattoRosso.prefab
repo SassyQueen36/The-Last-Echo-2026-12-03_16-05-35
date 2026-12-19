@@ -66,11 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_Name
-      value: OrangeCat Variant
+      value: Villager_GattoRosso
       objectReference: {fileID: 0}
     - target: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_Layer
-      value: 11
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7011310829072953250, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_Size.x

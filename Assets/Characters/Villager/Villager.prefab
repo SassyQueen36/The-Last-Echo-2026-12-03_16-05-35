@@ -111,7 +111,7 @@ GameObject:
   - component: {fileID: 7036448662500973678}
   - component: {fileID: 1637216128093598183}
   - component: {fileID: 3827260979089933492}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Villager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
