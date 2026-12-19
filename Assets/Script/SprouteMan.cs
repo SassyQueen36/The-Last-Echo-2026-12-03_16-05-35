@@ -3,7 +3,9 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions), typeof(Damageable))]
 public class SprouteMan : MonoBehaviour
-{
+{   //variabile per controllare se c'è il terreno o meno 
+
+    public DetenctionZoneNear cliffDetectionZone;
     // variabile di camminata
     public float walkSpeed = 3f;
     public float walkStopRate = 0.6f;
@@ -64,6 +66,23 @@ public class SprouteMan : MonoBehaviour
             return animator.GetBool(AnimationStrings.canMove);
         }
     }
+
+
+    //metodo che serve ad impostare un cooldown fra un attacco nemico ed il prossimo 
+    public float AttackCoolDown
+    {
+        get
+        {
+            return animator.GetFloat(AnimationStrings.attackCoolDown);
+        }
+
+        private set
+        {
+            //per evitare che il valore vado sotto lo zero usiamo Mathf.Max(), il valore di sinistra è quello minimo che può avere il value
+            animator.SetFloat(AnimationStrings.attackCoolDown, Mathf.Max(value, 0));
+        }
+    }
+
     // appena parte l'animazione
     private void Awake()
     {
@@ -88,11 +107,18 @@ public class SprouteMan : MonoBehaviour
 
     void Update()
     {
+        //se il cooldown è superato allora procedi 
+
         HasTarget = attackZoneNear.detectedColliders.Count > 0;
+
+        if (AttackCoolDown > 0)
+        {
+            AttackCoolDown -= Time.deltaTime;
+        }
     }
     private void FixedUpdate()
     {
-        // controllaimo se la direzione del tocco è sul muro e che sia sul terreno
+        // controllaimo se la direzione del tocco è sul muro e che sia sul terreno  
         if (td.isGround && td.isOnWall)
         {
             // flippo la direzione
@@ -125,10 +151,26 @@ public class SprouteMan : MonoBehaviour
         }
     }
 
-
     public void OnHit(int damage, Vector2 knockback)
     {
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
 
+        // se viene colpito da dietro, si gira verso il player
+        if (knockback.x > 0 && CurrentWalkDirection == WalkableDirection.Right)
+        {
+            CurrentWalkDirection = WalkableDirection.Left;
+        }
+        else if (knockback.x < 0 && CurrentWalkDirection == WalkableDirection.Left)
+        {
+            CurrentWalkDirection = WalkableDirection.Right;
+        }
+    }
+
+    public void OnCliffDetected()
+    {
+        if (td.isGround)
+        {
+            FlipDirection();
+        }
     }
 }

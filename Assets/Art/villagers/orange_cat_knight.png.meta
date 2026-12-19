@@ -1,0 +1,410 @@
+fileFormatVersion: 2
+guid: b34a73ce4b1bd174282e3d650715a75d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 360
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: orange_cat_knight_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 795
+        width: 444
+        height: 443
+      alignment: 9
+      pivot: {x: 0.51611835, y: 0.56871855}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d38a465d8c7fe4a90aeef18432d876
+      internalID: 1134512792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_1
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 792
+        width: 455
+        height: 432
+      alignment: 9
+      pivot: {x: 0.51, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14487960c9f3bc46ae4a41097d185d4
+      internalID: -2096089051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_2
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 792
+        width: 445
+        height: 436
+      alignment: 9
+      pivot: {x: 0.51, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf231453c2d1bc84b9e3e6ef7bed38ef
+      internalID: -2051790456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_3
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 790
+        width: 448
+        height: 441
+      alignment: 9
+      pivot: {x: 0.51, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5803ed44332cb1e438da27f8a1d8df1d
+      internalID: -1115815121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_4
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 791
+        width: 444
+        height: 439
+      alignment: 9
+      pivot: {x: 0.51, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 245e73a3881bc734d9a00f6d9ec60f52
+      internalID: -1801378142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_5
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 793
+        width: 450
+        height: 447
+      alignment: 9
+      pivot: {x: 0.51, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeb60caf7c6f1184791ca4425e08b334
+      internalID: -443074917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 291
+        width: 446
+        height: 467
+      alignment: 9
+      pivot: {x: 0.5534869, y: 0.5459732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 186f1f64374f66c4cbf3ecdce1db07c2
+      internalID: -135323380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_7
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 284
+        width: 450
+        height: 470
+      alignment: 9
+      pivot: {x: 0.5241177, y: 0.5325046}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 510b88398ab29ce42897192bc67f4922
+      internalID: 1245039447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_8
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 289
+        width: 444
+        height: 468
+      alignment: 9
+      pivot: {x: 0.52462715, y: 0.5286898}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 530d91f4eecd1ac409ea00da4324b595
+      internalID: 1176291027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_9
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 291
+        width: 449
+        height: 465
+      alignment: 9
+      pivot: {x: 0.536906, y: 0.5243147}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38d659d4df5d2a549b21e64463c1dfca
+      internalID: 1635773977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_10
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 293
+        width: 446
+        height: 465
+      alignment: 9
+      pivot: {x: 0.52465135, y: 0.55252725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf4c5d36afa83e4a87c27688c587fd5
+      internalID: -974451479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_cat_knight_11
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 291
+        width: 448
+        height: 467
+      alignment: 9
+      pivot: {x: 0.51, y: 0.53}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15d7f8948f673fb4b8479574b834626c
+      internalID: 761440937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9fb0c64f54b069e45a0d70ca9e1b3747
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":2.0},"gridSpriteSize":{"x":448.0,"y":756.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      orange_cat_knight_0: 1134512792
+      orange_cat_knight_1: -2096089051
+      orange_cat_knight_10: -974451479
+      orange_cat_knight_11: 761440937
+      orange_cat_knight_2: -2051790456
+      orange_cat_knight_3: -1115815121
+      orange_cat_knight_4: -1801378142
+      orange_cat_knight_5: -443074917
+      orange_cat_knight_6: -135323380
+      orange_cat_knight_7: 1245039447
+      orange_cat_knight_8: 1176291027
+      orange_cat_knight_9: 1635773977
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

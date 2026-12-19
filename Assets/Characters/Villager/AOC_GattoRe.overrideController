@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AOC_GattoRe
+  m_Controller: {fileID: 9100000, guid: bd8b25337177ad7409e2a10b09e435ba, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f724a467d673a5c4da09590c4ca2cbbe, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6956b154a738f6b409aee0aa22882615, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 70b682134a1ffa34f9bc085fd9245e1a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6956b154a738f6b409aee0aa22882615, type: 2}
