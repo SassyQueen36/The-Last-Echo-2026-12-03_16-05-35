@@ -114,11 +114,29 @@ public class Damageable : MonoBehaviour
             // il punto interrogativo serve a capire se conosciamo o meno 
             isHit = true;
             damageableHit?.Invoke(damage, knockBack);
+            // ricordarsi l'invoke per chiamarlo 
+            CharacterEvents.characterDamaged.Invoke(gameObject, damage);
+
 
             return true;
         }
         //impossibile colpire
         return false;
+    }
+
+    public bool Heal(int healthRestored)
+    {
+        if (IsAlive && Health <MaxHealth)
+        {
+            int maxHeal = Mathf.Max(MaxHealth - Health,0);
+            int actualHeal= Mathf.Min(maxHeal, healthRestored);
+            Health += actualHeal;
+            // chiamiamo la unity action con l'oggetto , e la vita recuperata
+            CharacterEvents.characterHealed(gameObject, actualHeal);
+            return true;
+        }
+        return false;
+
     }
 
 

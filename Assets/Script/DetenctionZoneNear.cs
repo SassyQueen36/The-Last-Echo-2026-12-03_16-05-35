@@ -1,9 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class DetenctionZoneNear : MonoBehaviour
 {   public List<Collider2D> detectedColliders = new List<Collider2D>();
-    
+
+
+
+
+    public UnityEvent noCollider;
     // prenidamo un riferimento ad un collider
     Collider2D col;
 
@@ -21,5 +26,11 @@ public class DetenctionZoneNear : MonoBehaviour
     {
         // se stiamo uscendo dalla detenzion zone, rimuoviamo un collider
         detectedColliders.Remove(collision);
+
+        // nel caso in cui i collider sono minori o ugale a 0 allora chiama il noCollider
+        if (detectedColliders.Count <= 0)
+        {
+            noCollider.Invoke();
+        }
     }
 }
