@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8344656304472341652}
   - component: {fileID: 1001981296229969270}
   m_Layer: 10
-  m_Name: DetenctionZoneNear
+  m_Name: HitBoxNear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92,6 +92,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   detectedColliders: []
+  noCollider:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &814279429934876374
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,6 +211,7 @@ GameObject:
   - component: {fileID: 7605079780483414293}
   - component: {fileID: 14707764658423672}
   - component: {fileID: 2566669625033958773}
+  - component: {fileID: 8921333600384964786}
   m_Layer: 8
   m_Name: SprouteEnemy
   m_TagString: Untagged
@@ -231,6 +235,7 @@ Transform:
   - {fileID: 7454656980610017368}
   - {fileID: 8524253729577732963}
   - {fileID: 7832875234637992852}
+  - {fileID: 4600303878784882245}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2261423369415622367
@@ -369,6 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a049f97fe75c4914584a2f3365520963, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  cliffDetectionZone: {fileID: 4334324196061244084}
   walkSpeed: 3
   walkStopRate: 0.6
   attackZoneNear: {fileID: 1001981296229969270}
@@ -427,6 +433,133 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8921333600384964786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4527730363195092197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfdfb10a7187f64449d5f52cfdea11ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  damageableHit:
+    m_PersistentCalls:
+      m_Calls: []
+  _maxHealth: 100
+  _health: 100
+  _isAlive: 1
+  isInvicible: 0
+  invincibilityTime: 0.25
+--- !u!1 &8239726359548753949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4600303878784882245}
+  - component: {fileID: 4334324196061244084}
+  - component: {fileID: 3785295615101964632}
+  m_Layer: 11
+  m_Name: FallDetectionZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4600303878784882245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8239726359548753949}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.91, y: -1.29, z: 0}
+  m_LocalScale: {x: 1, y: 1.05, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3859300158901762112}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4334324196061244084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8239726359548753949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f281b7e075f26d49bd55ea585dbd443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetenctionZoneNear
+  detectedColliders: []
+  noCollider:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7605079780483414293}
+        m_TargetAssemblyTypeName: SprouteMan, Assembly-CSharp
+        m_MethodName: OnCliffDetected
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!61 &3785295615101964632
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8239726359548753949}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &8270892324683075849
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,7 +571,7 @@ GameObject:
   - component: {fileID: 8524253729577732963}
   - component: {fileID: 6759275846100614574}
   m_Layer: 10
-  m_Name: DetenctionZoneFar
+  m_Name: HitBoxFar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
