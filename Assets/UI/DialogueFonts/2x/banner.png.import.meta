@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/UI/DialogueFonts/2x/banner.png.import.meta
 guid: 3946b803d4dd3a14bbca7c937d2e4d37
+========
+guid: 5c7a52ac351ad19a09673da9abd7e623
+>>>>>>>> 92c80f5d (Aggiunto la GUI dell' inventario,):Assets/Scenes/GamePlayScenesFromRecovery.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
