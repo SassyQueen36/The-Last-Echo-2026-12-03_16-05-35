@@ -104,6 +104,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Villager_GattoCavaliere
       objectReference: {fileID: 0}
+    - target: {fileID: 7925817292710612060, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
