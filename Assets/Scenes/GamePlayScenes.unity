@@ -1847,6 +1847,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cam: {fileID: 519420031}
   followTarget: {fileID: 1901275646}
+--- !u!1001 &1410596187001461200
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -47.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -13.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2349480185335866691, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: 8d9ee3ffabd34b54fbd4d5a3ca578f5b, type: 2}
+    - target: {fileID: 6300156195444521734, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_Size.x
+      value: 1.705
+      objectReference: {fileID: 0}
+    - target: {fileID: 6300156195444521734, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_Size.y
+      value: 2.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312411218408878989, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_Name
+      value: Villager_GattoAnziano
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312411218408878989, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
 --- !u!1001 &1907393883550794207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4478,3 +4551,4 @@ SceneRoots:
   - {fileID: 495640921}
   - {fileID: 1100947749}
   - {fileID: 1059603429}
+  - {fileID: 1410596187001461200}
