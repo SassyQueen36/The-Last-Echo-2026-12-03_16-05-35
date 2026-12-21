@@ -236,7 +236,7 @@
                 {
                     "name": "",
                     "id": "143bb1cd-cc10-4eca-a2f0-a3664166fe91",
-                    "path": "<Gamepad>/rightTrigger",
+                    "path": "<Gamepad>/buttonWest",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -301,6 +301,17 @@
                 },
                 {
                     "name": "",
+                    "id": "27ad1c69-3565-46cb-b693-0a919de13956",
+                    "path": "<Gamepad>/leftStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "a4b78db7-f120-4613-8962-c80e2dc4988d",
                     "path": "<Keyboard>/leftCtrl",
                     "interactions": "",
@@ -312,11 +323,33 @@
                 },
                 {
                     "name": "",
+                    "id": "33ddc108-fd9a-435b-a29b-f630bdf58308",
+                    "path": "<Gamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Slide",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "9b8a705a-70de-406a-b893-6197da128721",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
+                    "action": "jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "43dd48ab-4fdd-48c9-9138-1a4cfa83b79a",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "jump",
                     "isComposite": false,
                     "isPartOfComposite": false

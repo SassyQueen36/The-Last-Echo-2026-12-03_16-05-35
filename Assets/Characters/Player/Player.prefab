@@ -79,15 +79,18 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.064048, y: 0.9617195}
+    - - {x: 1.4476014, y: 0.83852005}
+      - {x: 1.064048, y: 0.9617195}
       - {x: 0.41603494, y: 1.1816707}
       - {x: -0.13387656, y: 0.96653175}
       - {x: 0.72240084, y: 0.09146765}
       - {x: 0.5731369, y: -0.39067316}
       - {x: -0.06901306, y: -0.792282}
       - {x: 0.58778536, y: -0.80901694}
-      - {x: 1.4533461, y: -0.36304045}
-      - {x: 1.4865621, y: 0.4094252}
+      - {x: 1.3743331, y: -0.7350035}
+      - {x: 1.4915633, y: -0.43947458}
+      - {x: 1.5174338, y: 0.031528473}
+      - {x: 1.4610839, y: 0.49859756}
   m_UseDelaunayMesh: 0
 --- !u!114 &5436560522259312692
 MonoBehaviour:
@@ -101,8 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b8a34a7ca11ccb4db10eff8d4c569d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackNear
-  attackDamage: 15
-  knockBack: {x: 3, y: 1}
+  attackDamage: 10
+  knockBack: {x: 2, y: 1}
 --- !u!1 &2766615949414672042
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,6 +144,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4977611407481568020}
+  - {fileID: 7092190946439061947}
+  - {fileID: 2483633719154488923}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2280144009922918477
@@ -516,3 +521,229 @@ MonoBehaviour:
   _isAlive: 1
   isInvicible: 0
   invincibilityTime: 0.25
+--- !u!1 &5735590952867009278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2483633719154488923}
+  - component: {fileID: 7367376905804108440}
+  - component: {fileID: 1993884885982383869}
+  m_Layer: 7
+  m_Name: SwordAttack3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2483633719154488923
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735590952867009278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7426111112283012913}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &7367376905804108440
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735590952867009278}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 1.3940892, y: 0.36439896}
+      - {x: 1.055161, y: 0.32357073}
+      - {x: 0.8510697, y: 0.36286068}
+      - {x: 0.3699981, y: 0.2384429}
+      - {x: -0.028667808, y: 0.20579195}
+      - {x: 0.48194325, y: -0.043875694}
+      - {x: 1.0866979, y: -0.14017105}
+      - {x: 1.0946779, y: -0.4345753}
+      - {x: 0.7026242, y: -0.56871843}
+      - {x: -1.2505877, y: -0.5818652}
+      - {x: 0.09754777, y: -1.054019}
+      - {x: 0.644436, y: -1.067992}
+      - {x: 1.2143433, y: -0.93580055}
+      - {x: 1.3621867, y: -0.8186312}
+      - {x: 1.6355745, y: -0.63460064}
+      - {x: 1.8136853, y: -0.44536257}
+      - {x: 1.9152104, y: -0.19436646}
+      - {x: 1.9199235, y: -0.011817932}
+      - {x: 1.7617592, y: 0.19418526}
+      - {x: 1.6027877, y: 0.3113188}
+  m_UseDelaunayMesh: 0
+--- !u!114 &1993884885982383869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5735590952867009278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b8a34a7ca11ccb4db10eff8d4c569d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackNear
+  attackDamage: 20
+  knockBack: {x: 5, y: 1}
+--- !u!1 &9095089874092889808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7092190946439061947}
+  - component: {fileID: 5024309272222194008}
+  - component: {fileID: 4781463706242230817}
+  m_Layer: 7
+  m_Name: SwordAttack2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7092190946439061947
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9095089874092889808}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7426111112283012913}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &5024309272222194008
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9095089874092889808}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 1.0752057, y: 0.695282}
+      - {x: 0.73223627, y: 0.7270231}
+      - {x: 0.3108263, y: 0.7365575}
+      - {x: 0.23840046, y: 0.76420784}
+      - {x: 0.9085396, y: -0.029926509}
+      - {x: 0.6540667, y: -0.5768113}
+      - {x: -0.4764626, y: -0.59024334}
+      - {x: -0.83784574, y: -0.7760962}
+      - {x: 0.3003304, y: -1.1052189}
+      - {x: 0.493873, y: -1.0591326}
+      - {x: 0.82000506, y: -1.0020924}
+      - {x: 1.2275335, y: -0.9348552}
+      - {x: 1.7169604, y: -0.67954063}
+      - {x: 1.8419471, y: -0.20224047}
+      - {x: 1.8250146, y: 0.07227802}
+      - {x: 1.7649257, y: 0.15989685}
+      - {x: 1.6978623, y: 0.45176554}
+      - {x: 1.379167, y: 0.6045889}
+  m_UseDelaunayMesh: 0
+--- !u!114 &4781463706242230817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9095089874092889808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b8a34a7ca11ccb4db10eff8d4c569d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackNear
+  attackDamage: 15
+  knockBack: {x: 3, y: 1}

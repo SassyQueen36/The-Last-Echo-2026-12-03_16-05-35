@@ -174,7 +174,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.9901967, y: 0.33268318}
+    - - {x: 1.1177301, y: 0.69402945}
       - {x: 0.2966938, y: 0.6234274}
       - {x: 0.14442629, y: 0.36607346}
       - {x: 0.1767717, y: 0.18376505}
@@ -236,6 +236,7 @@ Transform:
   - {fileID: 8524253729577732963}
   - {fileID: 7832875234637992852}
   - {fileID: 4600303878784882245}
+  - {fileID: 334604806945344573}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2261423369415622367
@@ -378,6 +379,10 @@ MonoBehaviour:
   walkSpeed: 3
   walkStopRate: 0.6
   attackZoneNear: {fileID: 1001981296229969270}
+  attackZoneRange: {fileID: 983837873235358793}
+  projectilePrefab: {fileID: 1361630940134658273, guid: 051b1610971510940ae4f050a21359bc, type: 3}
+  firePoint: {fileID: 334604806945344573}
+  searchDuration: 1.5
   _hasTarget: 0
 --- !u!114 &14707764658423672
 MonoBehaviour:
@@ -570,6 +575,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8524253729577732963}
   - component: {fileID: 6759275846100614574}
+  - component: {fileID: 983837873235358793}
   m_Layer: 10
   m_Name: HitBoxFar
   m_TagString: Untagged
@@ -638,3 +644,50 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 8.542549, y: 1.2389905}
   m_EdgeRadius: 0
+--- !u!114 &983837873235358793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8270892324683075849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f281b7e075f26d49bd55ea585dbd443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetenctionZoneNear
+  detectedColliders: []
+  noCollider:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &8677852009998973461
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 334604806945344573}
+  m_Layer: 8
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &334604806945344573
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8677852009998973461}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.316, y: 0.286, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3859300158901762112}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
