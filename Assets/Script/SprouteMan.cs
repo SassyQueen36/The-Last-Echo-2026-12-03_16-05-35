@@ -10,6 +10,17 @@ public class SprouteMan : MonoBehaviour
     public float walkSpeed = 3f;
     public float walkStopRate = 0.6f;
     public DetenctionZoneNear attackZoneNear;
+
+    [Header("Range Attack")]
+    public DetenctionZoneNear attackZoneRange; 
+    public GameObject projectilePrefab;        
+    public Transform firePoint;                
+
+    [Header("Alert Settings")]
+    public float searchDuration = 1.5f; // quanto tempo resta in allerta prima di girarsi
+    private float searchTimer = 0f;
+    private bool wasAlerted = false;
+
     Animator animator;
     // riferimento al rigid body per poter settare la velocity
     Rigidbody2D rb;
@@ -45,7 +56,7 @@ public class SprouteMan : MonoBehaviour
             _walkDirection = value;
         }
     }
-    public bool _hasTarget = false; // ovviamente sarà false di default
+    public bool _hasTarget = false; 
     public bool HasTarget
     {
         get
@@ -107,15 +118,35 @@ public class SprouteMan : MonoBehaviour
 
     void Update()
     {
-        //se il cooldown è superato allora procedi 
-
+        // controlla se il player è nel range vicino
         HasTarget = attackZoneNear.detectedColliders.Count > 0;
+
+        // controlla se il player è nel range a distanza
+        bool hasRangeTarget = attackZoneRange != null && attackZoneRange.detectedColliders.Count > 0;
+        animator.SetBool("hasRangeTarget", hasRangeTarget);
+
+        // se ti vede da vicino o da lontano resta in allerta, altrimenti dopo un breve timer si gira
+        if (HasTarget || hasRangeTarget)
+        {
+            wasAlerted = true;
+            searchTimer = searchDuration;
+        }
+        else if (wasAlerted)
+        {
+            searchTimer -= Time.deltaTime;
+            if (searchTimer <= 0f)
+            {
+                FlipDirection();
+                wasAlerted = false;
+            }
+        }
 
         if (AttackCoolDown > 0)
         {
             AttackCoolDown -= Time.deltaTime;
         }
     }
+
     private void FixedUpdate()
     {
         // controllaimo se la direzione del tocco è sul muro e che sia sul terreno  
@@ -155,6 +186,10 @@ public class SprouteMan : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
 
+        // attiva lo stato di allerta quando viene colpito
+        wasAlerted = true;
+        searchTimer = searchDuration;
+
         // se viene colpito da dietro, si gira verso il player
         if (knockback.x > 0 && CurrentWalkDirection == WalkableDirection.Right)
         {
@@ -171,6 +206,19 @@ public class SprouteMan : MonoBehaviour
         if (td.isGround)
         {
             FlipDirection();
+        }
+    }
+
+    // da chiamare tramite Animation Event nell'animazione sproute_rangeAttack
+    public void FireProjectile()
+    {
+        if (projectilePrefab == null || firePoint == null) return;
+
+        GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
+        Projectile projectileScript = proj.GetComponent<Projectile>();
+        if (projectileScript != null)
+        {
+            projectileScript.Initialize(walkDVector);
         }
     }
 }

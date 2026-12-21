@@ -2,17 +2,18 @@ using UnityEngine;
 using UnityEngine.Events;
 
 public class Damageable : MonoBehaviour
-   
-{  
+
+{
 
     public UnityEvent<int, Vector2> damageableHit;
     Animator animator;
-    
+
     // vita totale per mostrarla nell'inspector
     [SerializeField]
-    private int _maxHealth=100;
+    private int _maxHealth = 100;
     public int MaxHealth
-    { get
+    {
+        get
         {
             return _maxHealth;
         }
@@ -46,18 +47,19 @@ public class Damageable : MonoBehaviour
     [SerializeField]
     private bool _isAlive = true;
     [SerializeField]
-    private bool isInvicible=false;
-    private float timeSinceHit=0;
+    private bool isInvicible = false;
+    private float timeSinceHit = 0;
     [SerializeField]
-    private float invincibilityTime=0.25f;
-  public  bool isHit
+    private float invincibilityTime = 0.25f;
+    public bool isHit
     {
-        get {
-            return  animator.GetBool(AnimationStrings.isHit);
+        get
+        {
+            return animator.GetBool(AnimationStrings.isHit);
 
         }
 
-       private set
+        private set
         {
             animator.SetBool(AnimationStrings.isHit, value);
 
@@ -82,7 +84,7 @@ public class Damageable : MonoBehaviour
     }
     private void Awake()
     {
-        animator= GetComponent<Animator>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -115,7 +117,7 @@ public class Damageable : MonoBehaviour
             isHit = true;
             damageableHit?.Invoke(damage, knockBack);
             // ricordarsi l'invoke per chiamarlo 
-            CharacterEvents.characterDamaged.Invoke(gameObject, damage);
+            CharacterEvents.characterDamaged?.Invoke(gameObject, damage);
 
 
             return true;
@@ -126,13 +128,13 @@ public class Damageable : MonoBehaviour
 
     public bool Heal(int healthRestored)
     {
-        if (IsAlive && Health <MaxHealth)
+        if (IsAlive && Health < MaxHealth)
         {
-            int maxHeal = Mathf.Max(MaxHealth - Health,0);
-            int actualHeal= Mathf.Min(maxHeal, healthRestored);
+            int maxHeal = Mathf.Max(MaxHealth - Health, 0);
+            int actualHeal = Mathf.Min(maxHeal, healthRestored);
             Health += actualHeal;
             // chiamiamo la unity action con l'oggetto , e la vita recuperata
-            CharacterEvents.characterHealed(gameObject, actualHeal);
+            CharacterEvents.characterHealed?.Invoke(gameObject, actualHeal);
             return true;
         }
         return false;
