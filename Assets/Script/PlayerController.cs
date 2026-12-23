@@ -11,8 +11,13 @@ public class PlayerController : MonoBehaviour
     public float jumpImpulse = 10f; // forza del salto
     public float slideDuration = 0.6f; // durata della scivolata in secondi
     public float slideCooldown = 1.0f; // tempo di attesa prima di poter scivolare di nuovo
+    private float defaultGravity; 
+
+    private bool jumpRequested = false; 
+    
     Damageable damageable;
     Touching_Directions touchingD;
+
 
     Vector2 moveInput;
     bool canSlide = true;
@@ -122,23 +127,62 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     Animator animator;
 
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        defaultGravity = rb.gravityScale; // Salva la gravità originale (es. 1 o 3)
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
-        damageable= GetComponent<Damageable>();
+        damageable = GetComponent<Damageable>();
+    }
+
+    
+
+    private bool isJumping = false; // Vero SOLO quando stai davvero saltando
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.started && touchingD.isGround && CanMove)
+        {
+            jumpRequested = true;
+        }
     }
 
     private void FixedUpdate()
     {
         if (!damageable.isHit)
         {
-            // setto la velocità
-            rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
-        }
-        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
+            if (jumpRequested)
+            {
+                // Salto vero e proprio
+                isJumping = true;
+                rb.gravityScale = defaultGravity;
+                animator.SetTrigger(AnimationStrings.jump);
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
+                jumpRequested = false;
+            }
+            else if (touchingD.isGround && !isMoving && !isJumping)
+            {
+                // Fermo a terra o sulla rampa e NON stai saltando: inchioda il player
+                rb.gravityScale = 0f;
+                rb.linearVelocity = Vector2.zero;
+            }
+            else
+            {
+                // In movimento o in aria
+                rb.gravityScale = defaultGravity;
+                rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
 
+                // Reset del flag solo quando inizi a scendere e tocchi di nuovo terra
+                if (isJumping && touchingD.isGround && rb.linearVelocity.y <= 0.01f)
+                {
+                    isJumping = false;
+                }
+            }
+        }
+
+        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
     }
 
     // metodo per azionare un movimento del pg
@@ -158,7 +202,13 @@ public class PlayerController : MonoBehaviour
     }
 
     private void SetFacingDirection(Vector2 moveInput)
-    {
+    {   
+        if (DialogueManager.IsDialogueOpen)
+        {   // devo azzerare i movimenti del player se il dialogo è on
+            moveInput = Vector2.zero;
+            isMoving = false;
+            return;
+        }
         if (moveInput.x > 0 && !isFacingRight)
         {
             // ci dobbiamo muovere verso destra
@@ -173,7 +223,9 @@ public class PlayerController : MonoBehaviour
 
     // metodo per azionare la corsa
     public void OnRun(InputAction.CallbackContext context)
-    {
+    {   
+        if(DialogueManager.IsDialogueOpen) return;
+
         if (context.started)
         {
             isRunning = true;
@@ -184,20 +236,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // metodo per azionare il salto
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        // TODO: controllare anche che il personaggio sia vivo
-        if (context.started && touchingD.isGround && CanMove)
-        {
-            animator.SetTrigger(AnimationStrings.jump);
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
-        }
-    }
 
     // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
-    {
+    {   
+        if(DialogueManager.IsDialogueOpen) return;
+
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
             StartCoroutine(SlideRoutine());
@@ -205,7 +249,9 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {
+    {   // controllo che se il player sta interagendo con un villager, blocco l'attacco
+        if(DialogueManager.IsDialogueOpen) return;
+
         if (context.started && touchingD.isGround)
         {   // setto il trigger quando il player tocca il pavimento
             animator.SetTrigger(AnimationStrings.AttackTrigger);
@@ -240,5 +286,31 @@ public class PlayerController : MonoBehaviour
     public void onHit(int damage, Vector2 knockback)
     {
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
+    }
+
+    // metodo pe rinteragire con i villager
+    private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        if(context.started && currentVillager != null)
+        {
+            // se è partita l'interazione, richiamo i lmetodo della classe
+            currentVillager.Interact();
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.TryGetComponent<VillagerInteract>(out VillagerInteract villager))
+        {
+            currentVillager = villager; // aggiorno il villager corrente
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if(collision.TryGetComponent<VillagerInteract>(out VillagerInteract villager) && villager == currentVillager)
+        {
+            currentVillager = null; // esco dall'interazione
+        }
     }
 }
