@@ -69,12 +69,26 @@ public class Touching_Directions : MonoBehaviour
         touchingC = GetComponent<CapsuleCollider2D>();
         animator = GetComponent<Animator>();
     }
-
     private void FixedUpdate()
     {
-        // se isGround � true significa che sta toccando il terreno
+        // Controllo terreno
         isGround = touchingC.Cast(Vector2.down, casttFilter, groundHits, groundDistance) > 0;
-        isOnWall = touchingC.Cast(wallCheckDirection, casttFilter, wallHits, wallDistance)> 0;
+
+        // Controllo muro: ignora le salite (controlla l'inclinazione della superficie colpita)
+        int wallHitCount = touchingC.Cast(wallCheckDirection, casttFilter, wallHits, wallDistance);
+        bool hitActualWall = false;
+        for (int i = 0; i < wallHitCount; i++)
+        {
+            // Un muro verticale ha |normal.y| vicino a 0; una salita ha normal.y > 0.35 circa
+            if (Mathf.Abs(wallHits[i].normal.y) < 0.35f)
+            {
+                hitActualWall = true;
+                break;
+            }
+        }
+        isOnWall = hitActualWall;
+
+        // Controllo soffitto
         isOnCeiling = touchingC.Cast(Vector2.up, casttFilter, ceilingHits, ceilingDistance) > 0;
     }
 }

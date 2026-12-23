@@ -1,11 +1,9 @@
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem; // Aggiunto per il New Input System
 
 public class VillagerInteract : MonoBehaviour
 {
     [Header("Impostazioni Interazione")]
-    [SerializeField] private Key interactKey = Key.E; // Ora usa Key invece di KeyCode
     [SerializeField] private string playerTag = "Player";
     
     [Header("UI Opzionale (es. icona 'Premi E')")]
@@ -22,16 +20,11 @@ public class VillagerInteract : MonoBehaviour
             interactPrompt.SetActive(false);
     }
 
-    void Update()
+    // Ora è pubblico così può chiamarlo PlayerController.OnInteract()
+    public void Interact()
     {
-        if (playerInRange && Keyboard.current != null && Keyboard.current[interactKey].wasPressedThisFrame)
-        {
-            Interact();
-        }
-    }
+        if (!playerInRange) return;
 
-    private void Interact()
-    {
         Debug.Log($"Hai interagito con {transform.parent.name}!");
         onInteract?.Invoke();
     }
