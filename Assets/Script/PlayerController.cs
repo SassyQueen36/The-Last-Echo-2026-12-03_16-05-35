@@ -148,7 +148,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.started && touchingD.isGround && CanMove)
+        if (context.started && touchingD.isGround && CanMove && !InventoryUI.OpenInventory)
         {
             jumpRequested = true;
         }
@@ -241,19 +241,6 @@ public class PlayerController : MonoBehaviour
             isRunning = false;
         }
     }
-
-    // metodo per azionare il salto
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        // TODO: controllare anche che il personaggio sia vivo
-        if (context.started && touchingD.isGround && CanMove && !InventoryUI.OpenInventory)
-        {
-            
-            animator.SetTrigger(AnimationStrings.jump);
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
-        }
-    }
-
     // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
     {   
