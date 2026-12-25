@@ -5,151 +5,183 @@ using TMPro;
 using System.Collections.Generic;
 public class InventoryUI : MonoBehaviour
 {
-    public InventorySystem inventario;
-    public GameObject pannelloInventario;
-    public Transform contenitoreSlot;
+    public InventorySystem inventory;
+    public GameObject inventoryPanel;
+    public Transform slotContainer;
     public GameObject prefabSlotUI;
     public GameObject buttonItem;
     public GameObject buttonKey;
-    public static bool inventarioAperto = false;
+    public static bool OpenInventory = false;
 
-    // 1. Variabile per sapere quale scheda è attiva
-    private bool mostraChiavi;
-    private int slotSelezionato = -1;
+    //Variabile per sapere quale scheda è attiva
+    private bool showKeys;
+    private int selectedSlotItem = -1;
+    private int selectedSlotKey = -1;
 
     // Helper: restituisce automaticamente la lista giusta
-    private List<InventorySlot> ListaCorrente => mostraChiavi ? inventario.keySlots : inventario.slots;
+    private List<InventorySlot> CurrentList => showKeys ? inventory.keySlots : inventory.slots;
     
     private void Start()
     {
-        pannelloInventario.SetActive(false);
-        inventarioAperto = false;
+        inventoryPanel.SetActive(false);
+        OpenInventory = false;
 
-        inventario.OnInventoryChanged += AggiornaUI;
+        inventory.OnInventoryChanged += UpdateUI;
         
         //Imposto che mostra gli item alla prima esecuzione
         buttonItem.SetActive(false);
         buttonKey.SetActive(true);
-        mostraChiavi = false;
-        AggiornaUI();
+        showKeys = false;
+        UpdateUI();
     }
 
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
         {
-            AlternaInventario();
+            AlternaInventory();
         }
     }
 
-    public void AlternaInventario()
+    public void AlternaInventory()
     {
-        inventarioAperto = !inventarioAperto;
-        pannelloInventario.SetActive(inventarioAperto);
+        OpenInventory = !OpenInventory;
+        inventoryPanel.SetActive(OpenInventory);
     }
 
-    // 2. Collega questi due metodi ai pulsanti "Oggetti" e "Chiavi" nella UI
     public void ShowItem()
     {
-        mostraChiavi = false;
-        slotSelezionato = -1; // Resetta la selezione
-        AggiornaUI();
+        showKeys = false;
+        UpdateUI();
     }
 
     public void ShowKeys()
     {
-        mostraChiavi = true;
-        slotSelezionato = -1; // Resetta la selezione
-        AggiornaUI();
+        showKeys = true;
+        UpdateUI();
     }
 
     private void OnDestroy()
     {
-        if (inventario != null)
-            inventario.OnInventoryChanged -= AggiornaUI;
+        if (inventory != null)
+            inventory.OnInventoryChanged -= UpdateUI;
     }
 
-    public void SelezionaSlot(int indice)
+    public void SelectSlot(int index)
     {
-        List<InventorySlot> lista = ListaCorrente;
+        List<InventorySlot> lista = CurrentList;
 
-        if (indice >= lista.Count || lista[indice].item == null)
+        if (index >= lista.Count || lista[index].item == null)
         {
-            slotSelezionato = -1;
-            AggiornaUI();
-            return;
-        }
-
-        if (indice == slotSelezionato)
-        {
-            slotSelezionato = -1;
-            Debug.Log("Hai deselezionato: " + lista[indice].item.nomeOggetto);
-            AggiornaUI();
-            return;
-        }
-        
-        slotSelezionato = indice;
-        Debug.Log("Hai selezionato: " + lista[indice].item.nomeOggetto);
-        AggiornaUI();
-    }
-
-    public void AggiornaUI()
-    {
-        foreach (Transform figlio in contenitoreSlot)
-            Destroy(figlio.gameObject);
-
-        List<InventorySlot> lista = ListaCorrente;
-
-        // Per gli oggetti normali mostriamo tutti i maxSlots (anche vuoti).
-        // Per le chiavi mostriamo solo quelle possedute.
-        int numeroSlotDaDisegnare = mostraChiavi ? lista.Count : inventario.maxSlots;
-
-        for (int i = 0; i < numeroSlotDaDisegnare; i++)
-        {
-            GameObject nuovoSlot = Instantiate(prefabSlotUI, contenitoreSlot);
-
-            Image icona = nuovoSlot.GetComponent<Image>();
-            TextMeshProUGUI testoQta = nuovoSlot.transform.Find("Quantita").GetComponent<TextMeshProUGUI>();
-
-            Button bottone = nuovoSlot.GetComponentInChildren<Button>();            
-            if (bottone != null)
+            if (!showKeys)
             {
-                int indiceLocale = i;
-                bottone.onClick.AddListener(() => SelezionaSlot(indiceLocale));
-            }
-
-            if (i < lista.Count && lista[i].item != null)
-            {
-                InventorySlot slot = lista[i];
-
-                icona.sprite = slot.item.icona;
-                icona.enabled = true;
-                icona.color = (i == slotSelezionato) ? Color.red : Color.white;
-                
-                // Piccolo extra: nasconde la quantità se è una chiave (o se è solo 1)
-                testoQta.text = mostraChiavi ? "" : slot.quantita.ToString();
-
-                if (bottone != null)
-                    bottone.interactable = true;
+                selectedSlotItem = -1;
             }
             else
             {
-                icona.sprite = null;
-                icona.color = new Color(1f, 1f, 1f, 0f);
-                icona.enabled = false;
-                icona.raycastTarget = false;
-                testoQta.text = "";
-                testoQta.raycastTarget = false;
+                selectedSlotKey = -1;
+            }
+            UpdateUI();
+            return;
+ 
+        }
 
-                if (bottone != null)
+        if (!showKeys)
+        {
+            if (index == selectedSlotItem)
+            {
+                selectedSlotItem = -1;
+                Debug.Log("Hai deselezionato: " + lista[index].item.nomeOggetto);
+                UpdateUI();
+                return;
+            }
+            selectedSlotItem = index;
+
+        }
+        else
+        {
+            if (index == selectedSlotKey)
+            {
+                selectedSlotKey = -1;
+                Debug.Log("Hai deselezionato: " + lista[index].item.nomeOggetto);
+                UpdateUI();
+                return;
+            }
+            selectedSlotKey = index;
+
+        }
+
+        Debug.Log("Hai selezionato: " + lista[index].item.nomeOggetto);
+        UpdateUI();
+    }
+
+    public void UpdateUI()
+    {
+        foreach (Transform figlio in slotContainer)
+            Destroy(figlio.gameObject);
+
+        List<InventorySlot> list = CurrentList;
+
+        // Per gli oggetti normali mostriamo tutti i maxSlots (anche vuoti).
+        // Per le chiavi mostriamo solo quelle possedute.
+        int numberSlotDraw = showKeys ? list.Count : inventory.maxSlots;
+
+        for (int i = 0; i < numberSlotDraw; i++)
+        {
+            GameObject newSlot = Instantiate(prefabSlotUI, slotContainer);
+
+            Image icon = newSlot.GetComponent<Image>();
+            TextMeshProUGUI textQta = newSlot.transform.Find("Quantita").GetComponent<TextMeshProUGUI>();
+
+            Button button = newSlot.GetComponentInChildren<Button>();            
+            if (button != null)
+            {
+                int localIndex = i;
+                button.onClick.AddListener(() => SelectSlot(localIndex));
+            }
+
+            if (i < list.Count && list[i].item != null)
+            {
+                InventorySlot slot = list[i];
+
+                icon.sprite = slot.item.icona;
+                icon.enabled = true;
+                if (!showKeys)
                 {
-                    bottone.interactable = false;
-                    bottone.enabled = false;
+                    icon.color = (i == selectedSlotItem) ? Color.red : Color.white;
+
+                }
+                else
+                {
+                    icon.color = (i == selectedSlotKey) ? Color.red : Color.white;
+
+                }
+                
+                // nasconde la quantità se è una chiave (o se è solo 1)
+                textQta.text = showKeys ? "" : slot.quantita.ToString();
+
+                if (button != null)
+                    button.interactable = true;
+            }
+            else
+            {
+                // Nascone il bottone se non c'è un oggetto
+                icon.sprite = null;
+                icon.color = new Color(1f, 1f, 1f, 0f);
+                icon.enabled = false;
+                icon.raycastTarget = false;
+                textQta.text = "";
+                textQta.raycastTarget = false;
+
+                if (button != null)
+                {
+                    button.interactable = false;
+                    button.enabled = false;
                 }
 
-                Transform figlioBottone = nuovoSlot.transform.Find("Button (Legacy)");
-                if (figlioBottone != null)
-                    figlioBottone.gameObject.SetActive(false);
+                Transform bottonChild = newSlot.transform.Find("Button (Legacy)");
+                if (bottonChild != null)
+                    bottonChild.gameObject.SetActive(false);
             }
         }
     }

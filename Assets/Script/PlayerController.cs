@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
         {
             if (CanMove)
             {
-                if (InventoryUI.inventarioAperto)
+                if (InventoryUI.OpenInventory)
                 {
                     return 0;
                 }
@@ -242,11 +242,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // metodo per azionare il salto
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        // TODO: controllare anche che il personaggio sia vivo
+        if (context.started && touchingD.isGround && CanMove && !InventoryUI.OpenInventory)
+        {
+            
+            animator.SetTrigger(AnimationStrings.jump);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
+        }
+    }
 
     // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
     {   
-        if(DialogueManager.IsDialogueOpen || InventoryUI.inventarioAperto) return;
+        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
 
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
@@ -256,7 +267,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {   // controllo che se il player sta interagendo con un villager, blocco l'attacco
-        if(DialogueManager.IsDialogueOpen || InventoryUI.inventarioAperto) return;
+        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
 
         if (context.started && touchingD.isGround)
         {   // setto il trigger quando il player tocca il pavimento
