@@ -26,11 +26,11 @@ public class InventoryUI : MonoBehaviour
     {
         inventoryPanel.SetActive(false);
         OpenInventory = false;
+        OnButtonItemClicked();
 
         inventory.OnInventoryChanged += UpdateUI;
         
         //Imposto che mostra gli item alla prima esecuzione
-        OnButtonItemClicked();
         UpdateUI();
     }
 
