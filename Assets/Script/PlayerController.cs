@@ -28,7 +28,12 @@ public class PlayerController : MonoBehaviour
         get
         {
             if (CanMove)
-            {   
+            {
+                if (InventoryUI.inventarioAperto)
+                {
+                    return 0;
+                }
+                
                 //se posso muovere
                 // se il personaggio si muove
                 if (isMoving && !touchingD.isOnWall)
@@ -183,6 +188,7 @@ public class PlayerController : MonoBehaviour
         }
 
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
+
     }
 
     // metodo per azionare un movimento del pg
@@ -240,7 +246,7 @@ public class PlayerController : MonoBehaviour
     // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
     {   
-        if(DialogueManager.IsDialogueOpen) return;
+        if(DialogueManager.IsDialogueOpen || InventoryUI.inventarioAperto) return;
 
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
@@ -250,7 +256,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {   // controllo che se il player sta interagendo con un villager, blocco l'attacco
-        if(DialogueManager.IsDialogueOpen) return;
+        if(DialogueManager.IsDialogueOpen || InventoryUI.inventarioAperto) return;
 
         if (context.started && touchingD.isGround)
         {   // setto il trigger quando il player tocca il pavimento

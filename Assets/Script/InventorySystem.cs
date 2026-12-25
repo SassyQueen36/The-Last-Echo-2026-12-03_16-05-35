@@ -18,17 +18,20 @@ public class InventorySlot
 public class InventorySystem : MonoBehaviour
 {
     public List<InventorySlot> slots = new List<InventorySlot>();
+    public List<InventorySlot> keySlots = new List<InventorySlot>(); // Lista per le chiavi
     public int maxSlots = 12;
-    
-    // Evento per aggiornare la UI solo quando cambia qualcosa
+
     public event Action OnInventoryChanged;
 
     public bool AggiungiOggetto(ItemData item, int quantita = 1)
     {
+        // Scegliamo su quale lista lavorare in base al tipo di oggetto
+        List<InventorySlot> listaTarget = item.isKey ? keySlots : slots;
+
         // 1. Se è impilabile, cerca uno slot che ha già l'oggetto
         if (item.impilabile)
         {
-            foreach (InventorySlot slot in slots)
+            foreach (InventorySlot slot in listaTarget)
             {
                 if (slot.item == item && slot.quantita < item.maxStack)
                 {
@@ -39,10 +42,10 @@ public class InventorySystem : MonoBehaviour
             }
         }
 
-        // 2. Altrimenti, aggiungi un nuovo slot se c'è spazio
-        if (slots.Count < maxSlots)
+        // 2. Aggiungi un nuovo slot: per le chiavi non mettiamo limite di spazio
+        if (item.isKey || listaTarget.Count < maxSlots)
         {
-            slots.Add(new InventorySlot(item, quantita));
+            listaTarget.Add(new InventorySlot(item, quantita));
             OnInventoryChanged?.Invoke();
             return true;
         }
@@ -53,13 +56,15 @@ public class InventorySystem : MonoBehaviour
 
     public void RimuoviOggetto(ItemData item, int quantita = 1)
     {
-        InventorySlot slot = slots.Find(s => s.item == item);
+        List<InventorySlot> listaTarget = item.isKey ? keySlots : slots;
+        InventorySlot slot = listaTarget.Find(s => s.item == item);
+        
         if (slot != null)
         {
             slot.quantita -= quantita;
             if (slot.quantita <= 0)
             {
-                slots.Remove(slot);
+                listaTarget.Remove(slot);
             }
             OnInventoryChanged?.Invoke();
         }

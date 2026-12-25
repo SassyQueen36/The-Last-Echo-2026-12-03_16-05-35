@@ -7,6 +7,7 @@ public class TestInventory : MonoBehaviour
     public ItemData oggettoTest2;
     public ItemData oggettoTest3;
     public ItemData oggettoTest4;
+    public ItemData oggettoTest5;
 
     void Start()
     {
@@ -23,5 +24,7 @@ public class TestInventory : MonoBehaviour
             inventario.AggiungiOggetto(oggettoTest3, 5); // Ne aggiunge 1 (senza numero)
         if (oggettoTest4 != null)
             inventario.AggiungiOggetto(oggettoTest4, 1); // Ne aggiunge 1 (senza numero)
+        if (oggettoTest5 != null)
+            inventario.AggiungiOggetto(oggettoTest5, 76); // Ne aggiunge 1 (senza numero)
     }
 }
