@@ -1357,18 +1357,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e71c9bbc821e8050a2e2547ab0a657d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySystem
-  slots:
-  - item: {fileID: 11400000, guid: 1eccd08843084bce8a0538da85a02556, type: 2}
-    quantita: 1
-  - item: {fileID: 11400000, guid: 2da44b49586d7d7899f02b293ebb76db, type: 2}
-    quantita: 2
-  keySlots:
-  - item: {fileID: 11400000, guid: 69e015d2ae12766e2bb9491806df4fdc, type: 2}
-    quantita: 1
-  - item: {fileID: 11400000, guid: 9bd530e2df7046ea7b54c43b98e74e84, type: 2}
-    quantita: 1
-  - item: {fileID: 11400000, guid: 1eccd08843084bce8a0538da85a02556, type: 2}
-    quantita: 1
+  slots: []
+  keySlots: []
   maxSlots: 12
 --- !u!114 &1901275656
 MonoBehaviour:

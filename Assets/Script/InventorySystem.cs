@@ -23,11 +23,17 @@ public class InventorySystem : MonoBehaviour
 
     public event Action OnInventoryChanged;
 
-    public bool AggiungiOggetto(ItemData item, int quantita = 1)
+    public InventorySlot getItemSelected(int index) => (index >= 0 && index < slots.Count) ? slots[index] : null;
+    public InventorySlot getKeySelected(int index) => (index >= 0 && index < keySlots.Count) ? keySlots[index] : null;
+
+    public bool AddItem(ItemData item, int quantity = 1)
     {
+        if (item == null || quantity <= 0) return false; 
+        
+        
         // Scegliamo su quale lista lavorare in base al tipo di oggetto
         List<InventorySlot> listaTarget = item.isKey ? keySlots : slots;
-
+        int remain = quantity;
         // 1. Se è impilabile, cerca uno slot che ha già l'oggetto
         if (item.impilabile)
         {
@@ -35,37 +41,69 @@ public class InventorySystem : MonoBehaviour
             {
                 if (slot.item == item && slot.quantita < item.maxStack)
                 {
-                    slot.quantita += quantita;
-                    OnInventoryChanged?.Invoke();
-                    return true;
+                    int spaceFree = item.maxStack - slot.quantita;
+                    int byAdding = Mathf.Min(spaceFree, remain);
+                    slot.quantita += byAdding;
+                    remain -= byAdding;
+
+                    if (remain <= 0)
+                    {
+                        OnInventoryChanged?.Invoke();
+                        return true;
+                    }
+
                 }
             }
         }
 
-        // 2. Aggiungi un nuovo slot: per le chiavi non mettiamo limite di spazio
-        if (item.isKey || listaTarget.Count < maxSlots)
+        // 2. Aggiungi uno o più nuovi slot per la quantità rimasta
+        while (remain > 0)
         {
-            listaTarget.Add(new InventorySlot(item, quantita));
-            OnInventoryChanged?.Invoke();
-            return true;
+            if (!item.isKey && listaTarget.Count >= maxSlots)
+            {
+                Debug.Log("Inventario pieno! Alcuni oggetti potrebbero non essere stati aggiunti.");
+                OnInventoryChanged?.Invoke();
+                return remain < quantity; // true se almeno una parte è stata aggiunta
+            }
+
+            int daMettere = item.impilabile ? Mathf.Min(item.maxStack, remain) : 1;
+            listaTarget.Add(new InventorySlot(item, daMettere));
+            remain -= daMettere;
         }
 
-        Debug.Log("Inventario pieno!");
-        return false;
+        OnInventoryChanged?.Invoke();
+        return true;
     }
 
-    public void RimuoviOggetto(ItemData item, int quantita = 1)
+    public void RemoveObject(ItemData item, int quantita = 1)
     {
+        if (item == null || quantita <= 0) return;
+
         List<InventorySlot> listaTarget = item.isKey ? keySlots : slots;
-        InventorySlot slot = listaTarget.Find(s => s.item == item);
-        
-        if (slot != null)
+        int daRimuovere = quantita;
+        bool modificato = false;
+
+        // Scorriamo la lista al contrario così possiamo rimuovere gli slot vuoti in sicurezza
+        for (int i = listaTarget.Count - 1; i >= 0 && daRimuovere > 0; i--)
         {
-            slot.quantita -= quantita;
-            if (slot.quantita <= 0)
+            if (listaTarget[i].item == item)
             {
-                listaTarget.Remove(slot);
+                if (listaTarget[i].quantita > daRimuovere)
+                {
+                    listaTarget[i].quantita -= daRimuovere;
+                    daRimuovere = 0;
+                }
+                else
+                {
+                    daRimuovere -= listaTarget[i].quantita;
+                    listaTarget.RemoveAt(i);
+                }
+                modificato = true;
             }
+        }
+
+        if (modificato)
+        {
             OnInventoryChanged?.Invoke();
         }
     }

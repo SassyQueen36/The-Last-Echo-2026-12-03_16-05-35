@@ -16,4 +16,5 @@ MonoBehaviour:
   nomeOggetto: Gemma
   icona: {fileID: 466654766, guid: 92c420900b307d3f494941773882d9f7, type: 3}
   impilabile: 1
+  isKey: 1
   maxStack: 99

@@ -196,7 +196,7 @@ public class InventoryUI : MonoBehaviour
     {
         buttonItem.SetActive(true);
         buttonKey.SetActive(false);
-        textInventorySelected.text = "Chavi";
+        textInventorySelected.text = "Chiavi";
         ShowKeys();
     }
 }
