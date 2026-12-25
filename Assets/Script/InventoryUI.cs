@@ -11,6 +11,7 @@ public class InventoryUI : MonoBehaviour
     public GameObject prefabSlotUI;
     public GameObject buttonItem;
     public GameObject buttonKey;
+    public Text textInventorySelected;
     public static bool OpenInventory = false;
 
     //Variabile per sapere quale scheda è attiva
@@ -29,9 +30,7 @@ public class InventoryUI : MonoBehaviour
         inventory.OnInventoryChanged += UpdateUI;
         
         //Imposto che mostra gli item alla prima esecuzione
-        buttonItem.SetActive(false);
-        buttonKey.SetActive(true);
-        showKeys = false;
+        OnButtonItemClicked();
         UpdateUI();
     }
 
@@ -189,6 +188,7 @@ public class InventoryUI : MonoBehaviour
     {
         buttonItem.SetActive(false);
         buttonKey.SetActive(true);
+        textInventorySelected.text = "Oggetti";
         ShowItem();
     }
 
@@ -196,6 +196,7 @@ public class InventoryUI : MonoBehaviour
     {
         buttonItem.SetActive(true);
         buttonKey.SetActive(false);
+        textInventorySelected.text = "Chavi";
         ShowKeys();
     }
 }

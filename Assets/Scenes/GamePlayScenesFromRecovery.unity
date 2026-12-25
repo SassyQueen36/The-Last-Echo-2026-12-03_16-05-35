@@ -1205,21 +1205,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!224 &1543805920 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1826777573128087537, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-  m_PrefabInstance: {fileID: 2014517281}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1609363652 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8273231029751908519, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-  m_PrefabInstance: {fileID: 2014517281}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1764255621 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5491556263416448713, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-  m_PrefabInstance: {fileID: 2014517281}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1826195506
 GameObject:
   m_ObjectHideFlags: 0
@@ -1350,11 +1335,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &1838228028 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144735794487695412, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-  m_PrefabInstance: {fileID: 2014517281}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1898924824 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2766615949414672042, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
@@ -1524,29 +1504,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-      propertyPath: buttonKey
-      value: 
-      objectReference: {fileID: 1609363652}
-    - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
       propertyPath: inventory
       value: 
       objectReference: {fileID: 1901275655}
-    - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-      propertyPath: buttonItem
-      value: 
-      objectReference: {fileID: 1838228028}
-    - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-      propertyPath: inventario
-      value: 
-      objectReference: {fileID: 1901275655}
-    - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-      propertyPath: slotContainer
-      value: 
-      objectReference: {fileID: 1543805920}
-    - target: {fileID: 7045684357394554374, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
-      propertyPath: inventoryPanel
-      value: 
-      objectReference: {fileID: 1764255621}
     - target: {fileID: 7062512141435685918, guid: 2a43da5d6bafc6c3f84a79a31cecd2b7, type: 3}
       propertyPath: m_Name
       value: Inventory

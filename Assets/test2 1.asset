@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: test2 1
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: gemma_12
-  nomeOggetto: Gemma
+  nomeOggetto: Gemma1
   icona: {fileID: -1718608501, guid: 92c420900b307d3f494941773882d9f7, type: 3}
   impilabile: 1
+  isKey: 0
   maxStack: 99
