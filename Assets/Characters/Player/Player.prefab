@@ -442,6 +442,10 @@ MonoBehaviour:
     m_ActionId: a27eb796-a816-40e9-812c-1339b67926a7
     m_ActionName: 'Player/jump[/Keyboard/space]'
   - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: fef15fee-8c4e-49f5-88de-18750683aa26
+    m_ActionName: 'Player/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7681257918587061202}
         m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
@@ -455,8 +459,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 6bf47917-cab2-4b7a-9b6b-9462baf26522
-    m_ActionName: 'Player/RangedAttack[/DualSenseGamepadHID/leftTrigger,/Keyboard/j]'
+    m_ActionId: 9c06a7a4-1ddb-4dff-8167-406ca4d23801
+    m_ActionName: 'Player/rangedAttack[/Keyboard/j]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

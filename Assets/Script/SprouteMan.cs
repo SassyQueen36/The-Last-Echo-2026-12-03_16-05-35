@@ -128,31 +128,8 @@ public class SprouteMan : MonoBehaviour
         }
     }
 
-    // metodo che aiuta a capire se il player è vivo o no
-    private bool HasAliveTarget(DetenctionZoneNear zone)
-    {
-        if (zone == null) return false;
-
-        foreach (Collider2D col in zone.detectedColliders)
-        {
-            if (col == null) continue;
-
-            Damageable targetDamageable = col.GetComponent<Damageable>();
-            if (targetDamageable != null && targetDamageable.IsAlive)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
     void Update()
     {
-        // controlla se il player è nel range vicino ED è ancora vivo
-        HasTarget = HasAliveTarget(attackZoneNear);
-
-        // controlla se il player è nel range a distanza ED è ancora vivo
-        bool hasRangeTarget = HasAliveTarget(attackZoneRange);
         if (damageable != null && !damageable.IsAlive)
         {
             SetIntangible(true);
@@ -169,7 +146,6 @@ public class SprouteMan : MonoBehaviour
         // controlla se il player è nel range a distanza (annullato se sta già attaccando o non è nella direzione corretta)
         Transform rangeTarget = GetValidTargetTransform(attackZoneRange);
         bool hasRangeTarget = !isAttacking && rangeTarget != null && IsPositionInFacingDirection(rangeTarget.position);
-        animator.SetBool("hasRangeTarget", hasRangeTarget);
 
         // aggiorna la bolla di target se il player è in una zona o dentro targetLockRadius
         Transform visibleTarget = nearTarget != null ? nearTarget : rangeTarget;
@@ -444,11 +420,5 @@ public class SprouteMan : MonoBehaviour
     private void CancelAttack()
     {
         HasTarget = false;
-        if (animator != null)
-        {
-            animator.SetBool("hasRangeTarget", false);
-            animator.ResetTrigger("attack");
-            animator.ResetTrigger("rangedAttack");
-        }
     }
 }
