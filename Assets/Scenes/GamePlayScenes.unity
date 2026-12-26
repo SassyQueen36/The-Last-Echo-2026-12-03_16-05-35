@@ -3545,7 +3545,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_ActionEvents.Array.size
-      value: 17
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_ActionEvents.Array.data[16].m_ActionId
@@ -3572,7 +3572,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_ActionEvents.Array.data[16].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1901275652}
+    - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1901275652}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
@@ -3588,11 +3596,23 @@ PrefabInstance:
       value: OnInteract
       objectReference: {fileID: 0}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRangedAttack
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_ActionEvents.Array.data[16].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayerController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_ActionEvents.Array.data[16].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7790190531406954013, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 9084773204459736749, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}

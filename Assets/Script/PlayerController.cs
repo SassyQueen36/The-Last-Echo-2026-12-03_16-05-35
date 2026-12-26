@@ -8,16 +8,16 @@ public class PlayerController : MonoBehaviour
     public float walkSpeed = 5f;
     public float runSpeed = 7f;
     public float airWalkSpeed = 3f;
-    public float jumpImpulse = 10f; // forza del salto
-    public float slideDuration = 0.6f; // durata della scivolata in secondi
-    public float slideCooldown = 1.0f; // tempo di attesa prima di poter scivolare di nuovo
-    private float defaultGravity; 
+    public float jumpImpulse = 10f;
+    public float slideDuration = 0.6f;
+    public float slideCooldown = 1.0f;
 
-    private bool jumpRequested = false; 
-    
+    [Header("Bow Attack")]
+    public GameObject projectilePrefab;
+    public Transform launchPoint;
+
     Damageable damageable;
     Touching_Directions touchingD;
-
 
     Vector2 moveInput;
     bool canSlide = true;
@@ -28,13 +28,6 @@ public class PlayerController : MonoBehaviour
         {
             if (CanMove)
             {
-                if (InventoryUI.OpenInventory)
-                {
-                    return 0;
-                }
-                
-                //se posso muovere
-                // se il personaggio si muove
                 if (isMoving && !touchingD.isOnWall)
                 {
                     if (touchingD.isGround)
@@ -129,62 +122,20 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     Animator animator;
 
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        defaultGravity = rb.gravityScale; // Salva la gravità originale (es. 1 o 3)
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
         damageable = GetComponent<Damageable>();
-    }
-
-    
-
-    private bool isJumping = false; // Vero SOLO quando stai davvero saltando
-
-    public void OnJump(InputAction.CallbackContext context)
-    {   // aggiugniamo al condizione che se il player è morto non può saltare, o se ho il dialogo aperto
-        if(!IsAlive || DialogueManager.IsDialogueOpen) return;
-        if (context.started && touchingD.isGround && CanMove && !InventoryUI.OpenInventory)
-        {
-            jumpRequested = true;
-        }
     }
 
     private void FixedUpdate()
     {
         if (!damageable.isHit)
         {
-            if (jumpRequested)
-            {
-                // Salto vero e proprio
-                isJumping = true;
-                rb.gravityScale = defaultGravity;
-                animator.SetTrigger(AnimationStrings.jump);
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
-                jumpRequested = false;
-            }
-            else if (touchingD.isGround && !isMoving && !isJumping)
-            {
-                // Fermo a terra o sulla rampa e NON stai saltando: inchioda il player
-                rb.gravityScale = 0f;
-                rb.linearVelocity = Vector2.zero;
-            }
-            else
-            {
-                // In movimento o in aria
-                rb.gravityScale = defaultGravity;
-                rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
-
-                // Reset del flag solo quando inizi a scendere e tocchi di nuovo terra
-                if (isJumping && touchingD.isGround && rb.linearVelocity.y <= 0.01f)
-                {
-                    isJumping = false;
-                }
-            }
+            rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
         }
-
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
     }
 
@@ -204,13 +155,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private void SetFacingDirection(Vector2 moveInput)
-    {   
-        if (DialogueManager.IsDialogueOpen)
-        {   // devo azzerare i movimenti del player se il dialogo è on
-            moveInput = Vector2.zero;
-            isMoving = false;
-            return;
-        }
+    {
         if (moveInput.x > 0 && !isFacingRight)
         {
             isFacingRight = true;
@@ -222,9 +167,7 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnRun(InputAction.CallbackContext context)
-    {   
-        if(DialogueManager.IsDialogueOpen) return;
-
+    {
         if (context.started)
         {
             isRunning = true;
@@ -234,11 +177,18 @@ public class PlayerController : MonoBehaviour
             isRunning = false;
         }
     }
-    // metodo per azionare la scivolata a tempo
-    public void OnSlide(InputAction.CallbackContext context)
-    {   // se il player è morto, o ha il dialogo aperto , o l'inventario non può scivolare
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
 
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.started && touchingD.isGround && CanMove)
+        {
+            animator.SetTrigger(AnimationStrings.jump);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpImpulse);
+        }
+    }
+
+    public void OnSlide(InputAction.CallbackContext context)
+    {
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
             StartCoroutine(SlideRoutine());
@@ -246,11 +196,9 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {   // se il player è morto, o ha un dialogo aperto, o l'inventario non può attaccare
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
-
-        if (context.started && touchingD.isGround)
-        {   // setto il trigger quando il player tocca il pavimento
+    {
+        if (context.started && IsAlive)
+        {
             animator.SetTrigger(AnimationStrings.AttackTrigger);
             Debug.Log("Attacco premuto");
         }
@@ -291,20 +239,28 @@ public class PlayerController : MonoBehaviour
         if(context.started && currentVillager != null)
         {
             currentVillager.Interact(); // chiamo il metodo Interact() del villager corrente
+    public void OnRangedAttack(InputAction.CallbackContext context)
+    {
+        Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove}");
+        if (context.started && IsAlive && CanMove)
+        {
+            animator.SetTrigger("rangedAttack");
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+
+    public void FireProjectile()
     {
-        if(collision.TryGetComponent<VillagerInteract>(out VillagerInteract villager))
+        if (projectilePrefab == null || launchPoint == null)
         {
-            currentVillager = villager; // aggiorno il villager corrente
+            return;
         }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if(collision.TryGetComponent<VillagerInteract>(out VillagerInteract villager) && villager == currentVillager)
+
+        GameObject proj = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
+        Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
+
+        if (proj.TryGetComponent(out PlayerProjectile projectile))
         {
-            currentVillager = null; // esco dall'interazione
+            projectile.Initialize(dir);
         }
     }
 
