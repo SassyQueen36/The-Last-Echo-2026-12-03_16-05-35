@@ -55,6 +55,7 @@ public class FlyingEnemy : MonoBehaviour
     private bool isDeathAnimTriggered;  // Evita di rilanciare il trigger Death a ogni tick
     private float deathTimer;
     private int patrolDirection = 1;    // 1 = destra, -1 = sinistra
+    private Damageable playerDamageable;
 
     private bool HasValidAnimatorController =>
         animator != null && animator.runtimeAnimatorController != null;
@@ -84,6 +85,11 @@ public class FlyingEnemy : MonoBehaviour
             {
                 playerTransform = playerObj.transform;
             }
+        }
+
+        if (playerTransform != null)
+        {
+            playerDamageable = playerTransform.GetComponent<Damageable>();
         }
     }
 
@@ -237,6 +243,11 @@ public class FlyingEnemy : MonoBehaviour
             return;
         }
 
+        if (playerDamageable != null && !playerDamageable.IsAlive)
+        {
+            return;
+        }
+
         Vector2 aimDirection = Vector2.down;
         if (playerTransform != null)
         {
@@ -246,7 +257,6 @@ public class FlyingEnemy : MonoBehaviour
         EnemyProjectile projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
         projectile.Initialize(aimDirection);
     }
-
     // Applica un knockback smorzato quando il nemico subisce danno.
     public void OnHit(int damage, Vector2 knockback)
     {
@@ -384,7 +394,11 @@ public class FlyingEnemy : MonoBehaviour
     }
 
     private bool HasPlayerInZones()
-    {
+    {   
+        if(playerDamageable != null && !playerDamageable.IsAlive){
+            return false;
+        }
+
         bool inCircle = groundOrCircleZone != null && groundOrCircleZone.detectedColliders.Count > 0;
         bool inJumpBox = jumpDetectionZone != null && jumpDetectionZone.detectedColliders.Count > 0;
         return inCircle || inJumpBox;
