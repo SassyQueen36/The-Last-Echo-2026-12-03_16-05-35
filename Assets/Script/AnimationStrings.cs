@@ -15,4 +15,5 @@
     internal static string isAlive = "isAlive";
     internal static string isHit = "isHit";
     internal static string attackCoolDown="attackCoolDown";
+    internal static string rangedAttackTrigger = "rangedAttack";
 }
