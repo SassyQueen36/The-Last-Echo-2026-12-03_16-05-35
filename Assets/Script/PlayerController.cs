@@ -293,15 +293,15 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
     }
 
-    // metodo pe rinteragire con i villager
+    
+    // metodo per rinteragire con i villager
     private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
 
     public void OnInteract(InputAction.CallbackContext context)
     {   if(!IsAlive) return; // se il player è morto non può interagire
         if(context.started && currentVillager != null)
         {
-            // se è partita l'interazione, richiamo i lmetodo della classe
-            currentVillager.Interact();
+            currentVillager.Interact(); // chiamo il metodo Interact() del villager corrente
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -318,4 +318,5 @@ public class PlayerController : MonoBehaviour
             currentVillager = null; // esco dall'interazione
         }
     }
+
 }
