@@ -116,13 +116,31 @@ public class SprouteMan : MonoBehaviour
         }
     }
 
+    // metodo che aiuta a capire se il player è vivo o no
+    private bool HasAliveTarget(DetenctionZoneNear zone)
+    {
+        if (zone == null) return false;
+
+        foreach (Collider2D col in zone.detectedColliders)
+        {
+            if (col == null) continue;
+
+            Damageable targetDamageable = col.GetComponent<Damageable>();
+            if (targetDamageable != null && targetDamageable.IsAlive)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     void Update()
     {
-        // controlla se il player è nel range vicino
-        HasTarget = attackZoneNear.detectedColliders.Count > 0;
+        // controlla se il player è nel range vicino ED è ancora vivo
+        HasTarget = HasAliveTarget(attackZoneNear);
 
-        // controlla se il player è nel range a distanza
-        bool hasRangeTarget = attackZoneRange != null && attackZoneRange.detectedColliders.Count > 0;
+        // controlla se il player è nel range a distanza ED è ancora vivo
+        bool hasRangeTarget = HasAliveTarget(attackZoneRange);
         animator.SetBool("hasRangeTarget", hasRangeTarget);
 
         // se ti vede da vicino o da lontano resta in allerta, altrimenti dopo un breve timer si gira

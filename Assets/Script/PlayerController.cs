@@ -147,7 +147,8 @@ public class PlayerController : MonoBehaviour
     private bool isJumping = false; // Vero SOLO quando stai davvero saltando
 
     public void OnJump(InputAction.CallbackContext context)
-    {
+    {   // aggiugniamo al condizione che se il player è morto non può saltare, o se ho il dialogo aperto
+        if(!IsAlive || DialogueManager.IsDialogueOpen) return;
         if (context.started && touchingD.isGround && CanMove && !InventoryUI.OpenInventory)
         {
             jumpRequested = true;
@@ -243,8 +244,8 @@ public class PlayerController : MonoBehaviour
     }
     // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
-    {   
-        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
+    {   // se il player è morto, o ha il dialogo aperto , o l'inventario non può scivolare
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
 
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
@@ -253,8 +254,8 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {   // controllo che se il player sta interagendo con un villager, blocco l'attacco
-        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
+    {   // se il player è morto, o ha un dialogo aperto, o l'inventario non può attaccare
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
 
         if (context.started && touchingD.isGround)
         {   // setto il trigger quando il player tocca il pavimento
@@ -296,7 +297,7 @@ public class PlayerController : MonoBehaviour
     private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
 
     public void OnInteract(InputAction.CallbackContext context)
-    {
+    {   if(!IsAlive) return; // se il player è morto non può interagire
         if(context.started && currentVillager != null)
         {
             // se è partita l'interazione, richiamo i lmetodo della classe
