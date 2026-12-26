@@ -2,35 +2,36 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions),typeof(Damageable))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions), typeof(Damageable))]
 public class PlayerController : MonoBehaviour
 {
-    public float walkSpeed = 5f; // velocità del pg
+    public float walkSpeed = 5f;
     public float runSpeed = 7f;
     public float airWalkSpeed = 3f;
-    public float jumpImpulse = 10f; // forza del salto
-    public float slideDuration = 0.6f; // durata della scivolata in secondi
-    public float slideCooldown = 1.0f; // tempo di attesa prima di poter scivolare di nuovo
+    public float jumpImpulse = 10f;
+    public float slideDuration = 0.6f;
+    public float slideCooldown = 1.0f;
+
+    [Header("Bow Attack")]
+    public GameObject projectilePrefab;
+    public Transform launchPoint;
+
     Damageable damageable;
     Touching_Directions touchingD;
 
     Vector2 moveInput;
     bool canSlide = true;
 
-    // decisione delle velocità in run time
     public float CurrentMoveSpeed
-    {   
+    {
         get
         {
             if (CanMove)
-            {   
-                //se posso muovere
-                // se il personaggio si muove
+            {
                 if (isMoving && !touchingD.isOnWall)
                 {
                     if (touchingD.isGround)
                     {
-                        // e se corre
                         if (isRunning)
                         {
                             return runSpeed;
@@ -41,18 +42,18 @@ public class PlayerController : MonoBehaviour
                         }
                     }
                     else
-                    {   // Movimento in aria
+                    {
                         return airWalkSpeed;
                     }
                 }
                 else
                 {
-                    return 0; // velocità dell'idle
+                    return 0;
                 }
             }
             else
             {
-                return 0; // se non posso muovermi
+                return 0;
             }
         }
     }
@@ -102,10 +103,9 @@ public class PlayerController : MonoBehaviour
         }
         private set
         {
-            // se il bool non è uguale al value, allora dobbiamo flippare il local scale
             if (_isFacingRight != value)
             {
-                transform.localScale *= new Vector2(-1, 1); // direzione opposta
+                transform.localScale *= new Vector2(-1, 1);
             }
             _isFacingRight = value;
         }
@@ -127,21 +127,18 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
-        damageable= GetComponent<Damageable>();
+        damageable = GetComponent<Damageable>();
     }
 
     private void FixedUpdate()
     {
         if (!damageable.isHit)
         {
-            // setto la velocità
             rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
         }
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
-
     }
 
-    // metodo per azionare un movimento del pg
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
@@ -161,17 +158,14 @@ public class PlayerController : MonoBehaviour
     {
         if (moveInput.x > 0 && !isFacingRight)
         {
-            // ci dobbiamo muovere verso destra
             isFacingRight = true;
         }
         else if (moveInput.x < 0 && isFacingRight)
         {
-            // dobbiamo muoverci verso sinistra
             isFacingRight = false;
         }
     }
 
-    // metodo per azionare la corsa
     public void OnRun(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -184,10 +178,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // metodo per azionare il salto
     public void OnJump(InputAction.CallbackContext context)
     {
-        // TODO: controllare anche che il personaggio sia vivo
         if (context.started && touchingD.isGround && CanMove)
         {
             animator.SetTrigger(AnimationStrings.jump);
@@ -195,7 +187,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // metodo per azionare la scivolata a tempo
     public void OnSlide(InputAction.CallbackContext context)
     {
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
@@ -206,8 +197,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.started && touchingD.isGround)
-        {   // setto il trigger quando il player tocca il pavimento
+        if (context.started && IsAlive)
+        {
             animator.SetTrigger(AnimationStrings.AttackTrigger);
             Debug.Log("Attacco premuto");
         }
@@ -218,13 +209,10 @@ public class PlayerController : MonoBehaviour
         canSlide = false;
         isSliding = true;
 
-        // attende la durata della scivolata
         yield return new WaitForSeconds(slideDuration);
 
-        // fa rialzare il personaggio
         isSliding = false;
 
-        // attende il cooldown prima di permettere un'altra scivolata
         yield return new WaitForSeconds(slideCooldown);
         canSlide = true;
     }
@@ -234,11 +222,35 @@ public class PlayerController : MonoBehaviour
         get
         {
             return animator.GetBool(AnimationStrings.canMove);
-
         }
     }
+
     public void onHit(int damage, Vector2 knockback)
     {
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
+    }
+
+    public void OnRangedAttack(InputAction.CallbackContext context)
+    {
+        if (context.started && IsAlive && CanMove)
+        {
+            animator.SetTrigger(AnimationStrings.rangedAttackTrigger);
+        }
+    }
+
+    public void FireProjectile()
+    {
+        if (projectilePrefab == null || launchPoint == null)
+        {
+            return;
+        }
+
+        GameObject proj = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
+        Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
+
+        if (proj.TryGetComponent(out PlayerProjectile projectile))
+        {
+            projectile.Initialize(dir);
+        }
     }
 }

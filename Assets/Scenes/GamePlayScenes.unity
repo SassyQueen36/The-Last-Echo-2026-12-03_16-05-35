@@ -2399,6 +2399,14 @@ PrefabInstance:
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[10].y
       value: 0.2801475
       objectReference: {fileID: 0}
+    - target: {fileID: 2527735793013836429, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: knockBack.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2527735793013836429, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: knockBack.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2766615949414672042, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2458,6 +2466,10 @@ PrefabInstance:
     - target: {fileID: 5024309272222194008, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_IsTrigger
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5728696861128796408, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
+      propertyPath: knockBack.x
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5735590952867009278, guid: b01dd33bf03687e4c8e9d0923268e543, type: 3}
       propertyPath: m_Layer
@@ -4745,6 +4757,18 @@ PrefabInstance:
     - target: {fileID: 6388484110896078580, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: m_Name
       value: FlyingSproute
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735731376682727083, guid: 50663e4216230704b887449322794bee, type: 3}
+      propertyPath: damageableHit.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735731376682727083, guid: 50663e4216230704b887449322794bee, type: 3}
+      propertyPath: damageableHit.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11500000, guid: 095a2eb2b2f72f842b4831ebe5f885ee, type: 3}
+    - target: {fileID: 6735731376682727083, guid: 50663e4216230704b887449322794bee, type: 3}
+      propertyPath: damageableHit.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
