@@ -122,7 +122,7 @@ Transform:
   m_GameObject: {fileID: 814279429934876374}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174,13 +174,14 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.1177301, y: 0.69402945}
-      - {x: 0.2966938, y: 0.6234274}
+    - - {x: 0.22493553, y: 0.13876638}
+      - {x: 0.12043953, y: 0.2856531}
+      - {x: 0.15125656, y: 0.36487293}
       - {x: 0.14442629, y: 0.36607346}
-      - {x: 0.1767717, y: 0.18376505}
-      - {x: 0.26826918, y: 0.05824113}
-      - {x: 0.8797407, y: -0.33382666}
-      - {x: 1.1450481, y: -0.010499001}
+      - {x: -0.88976806, y: 0.3938409}
+      - {x: -0.89522874, y: -0.13567519}
+      - {x: 0.03943634, y: -0.31766665}
+      - {x: 0.072753906, y: -0.021600723}
   m_UseDelaunayMesh: 1
 --- !u!114 &9078492327394005685
 MonoBehaviour:
@@ -212,6 +213,7 @@ GameObject:
   - component: {fileID: 14707764658423672}
   - component: {fileID: 2566669625033958773}
   - component: {fileID: 8921333600384964786}
+  - component: {fileID: 5020376366339249475}
   m_Layer: 8
   m_Name: SprouteEnemy
   m_TagString: Untagged
@@ -376,7 +378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   cliffDetectionZone: {fileID: 4334324196061244084}
-  walkSpeed: 3
+  walkSpeed: 3.5
   walkStopRate: 0.6
   attackZoneNear: {fileID: 1001981296229969270}
   attackZoneRange: {fileID: 983837873235358793}
@@ -398,7 +400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Touching_Directions
   casttFilter:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
@@ -452,7 +454,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
   damageableHit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7605079780483414293}
+        m_TargetAssemblyTypeName: SprouteMan, Assembly-CSharp
+        m_MethodName: OnHit
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _maxHealth: 100
+  _health: 100
+  _isAlive: 1
+  isInvicible: 0
+  invincibilityTime: 0.25
+--- !u!114 &5020376366339249475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4527730363195092197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfdfb10a7187f64449d5f52cfdea11ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  damageableHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7605079780483414293}
+        m_TargetAssemblyTypeName: SprouteMan, Assembly-CSharp
+        m_MethodName: OnHit
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   _maxHealth: 100
   _health: 100
   _isAlive: 1

@@ -19,6 +19,10 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float knockbackMultiplier = 1f;           // Moltiplicatore della spinta ricevuta
     [SerializeField] private float maxKnockbackSpeed = 9f;             // Limite massimo di velocità del knockback
 
+    [SerializeField] private bool enablePatrol = true;         // Se attivo, pattuglia attorno a homePosition quando non vede il player
+    [SerializeField] private float patrolDistance = 2.0f;      // Raggio orizzontale di pattuglia (+/- rispetto a homePosition.x)
+    [SerializeField] private float patrolSpeed = 1.2f;         // Velocità durante il pattugliamento
+
     [Header("Attack")]
     [SerializeField] private Transform firePoint;                      // Punto di spawn del proiettile
     [SerializeField] private EnemyProjectile projectilePrefab;         // Prefab del proiettile sparato
@@ -49,7 +53,7 @@ public class FlyingEnemy : MonoBehaviour
     private bool isDeadHandled;         // Evita di ri-eseguire il setup di morte più volte
     private bool isDeathAnimTriggered;  // Evita di rilanciare il trigger Death a ogni tick
     private float deathTimer;
-    private int lastHitFrame = -1;
+    private int patrolDirection = 1;    // 1 = destra, -1 = sinistra
 
     private bool HasValidAnimatorController =>
         animator != null && animator.runtimeAnimatorController != null;
@@ -188,6 +192,28 @@ public class FlyingEnemy : MonoBehaviour
                 {
                     desiredVelocity = Vector2.ClampMagnitude(toTarget * hoverSpeed, hoverSpeed);
                 }
+            }
+            else if (enablePatrol && patrolDistance > 0.01f)
+            {
+                float leftBound = homePosition.x - patrolDistance;
+                float rightBound = homePosition.x + patrolDistance;
+
+                if (rb.position.x >= rightBound)
+                {
+                    patrolDirection = -1;
+                }
+                else if (rb.position.x <= leftBound)
+                {
+                    patrolDirection = 1;
+                }
+
+                float targetY = homePosition.y;
+                float deltaY = targetY - rb.position.y;
+                float vy = Mathf.Clamp(deltaY * hoverSpeed, -hoverSpeed, hoverSpeed);
+                float vx = patrolDirection * patrolSpeed;
+
+                desiredVelocity = new Vector2(vx, vy);
+                FaceTarget(rb.position.x + patrolDirection);
             }
             else
             {

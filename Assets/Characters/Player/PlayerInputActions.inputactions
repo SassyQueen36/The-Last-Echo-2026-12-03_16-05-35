@@ -67,9 +67,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "RangedAttack",
+                    "name": "Interact",
                     "type": "Button",
-                    "id": "6bf47917-cab2-4b7a-9b6b-9462baf26522",
+                    "id": "fef15fee-8c4e-49f5-88de-18750683aa26",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -366,34 +366,12 @@
                 },
                 {
                     "name": "",
-                    "id": "4e39c2cf-1130-428d-b4ef-96bd1ea9e426",
-                    "path": "<Gamepad>/leftTrigger",
+                    "id": "3033e45d-f21c-4533-befc-07b90198b253",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "RangedAttack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b448d06e-e338-45b8-acc7-41d4009b8f5f",
-                    "path": "<Keyboard>/j",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RangedAttack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "d6a158bb-501f-4bf2-8e99-c5945958ceb9",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RangedAttack",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

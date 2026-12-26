@@ -12,13 +12,41 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 98d3e6e9f0cc6a64c970277fc8b33ea7, type: 2}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2920569909725960744}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDialogue
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VillagerDialogue, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 87.72682
+      value: 86.72
       objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.29892
+      value: -2.88
       objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -103,5 +131,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2920569909725960744}
   m_SourcePrefab: {fileID: 100100000, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+--- !u!1 &7925817292710612060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+  m_PrefabInstance: {fileID: 4514655440934660981}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2920569909725960744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7925817292710612060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de7f203ebd99f5947900e0484e7c3c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillagerDialogue
+  villagerName: Re Gatto
+  portrait: {fileID: 957309357, guid: ffa09e08d2abe5847ac71d0ebbf5388f, type: 3}
+  dialogueLines:
+  - '"Viaggiatore, hai dimostrato coraggio e onore liberando il villaggio dalla minaccia"'
+  - '"Puoi passare."'
+  dialogueManager: {fileID: 0}

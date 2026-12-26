@@ -12,6 +12,34 @@ PrefabInstance:
       propertyPath: interactKey
       value: 19
       objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3604451137114856233}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerDialogue
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VillagerDialogue, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2631047909150001898, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -26,11 +54,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.165
+      value: 1.95
       objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8.579
+      value: -8.75
       objectReference: {fileID: 0}
     - target: {fileID: 3310935282738753717, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -155,5 +183,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3604451137114856233}
   m_SourcePrefab: {fileID: 100100000, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+--- !u!1 &7517206954972467107 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6005954592626173737, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+  m_PrefabInstance: {fileID: 4254516281478293642}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3604451137114856233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7517206954972467107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de7f203ebd99f5947900e0484e7c3c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillagerDialogue
+  villagerName: Contadino
+  portrait: {fileID: 1134512792, guid: b34a73ce4b1bd174282e3d650715a75d, type: 3}
+  dialogueLines:
+  - '"Aiutatemi ci sono dei mostri!"'
+  dialogueManager: {fileID: 0}
