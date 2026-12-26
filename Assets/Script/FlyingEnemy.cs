@@ -40,6 +40,7 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float groundCheckSkin = 0.1f;             // Margine extra per intercettare il pavimento in anticipo
     [SerializeField] private float deathFallTimeout = 1.5f;            // Timeout di sicurezza se non trova terreno (es. burroni)
     [SerializeField] private LayerMask groundLayer;                  // Layer del pavimento/Tilemap per il raycast di atterraggio
+    private int lastHitFrame = -1;
 
     private Rigidbody2D rb;
     private Animator animator;
