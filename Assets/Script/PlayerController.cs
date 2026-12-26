@@ -196,11 +196,9 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {   // se il player è morto, o ha un dialogo aperto, o l'inventario non può attaccare
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return;
-
-        if (context.started && touchingD.isGround)
-        {   // setto il trigger quando il player tocca il pavimento
+    {
+        if (context.started && IsAlive)
+        {
             animator.SetTrigger(AnimationStrings.AttackTrigger);
             Debug.Log("Attacco premuto");
         }
@@ -234,15 +232,10 @@ public class PlayerController : MonoBehaviour
 
     public void OnRangedAttack(InputAction.CallbackContext context)
     {
+        Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove}");
         if (context.started && IsAlive && CanMove)
-    // metodo pe rinteragire con i villager
-    private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
-
-    public void OnInteract(InputAction.CallbackContext context)
-    {   if(!IsAlive) return; // se il player è morto non può interagire
-        if(context.started && currentVillager != null)
         {
-            animator.SetTrigger(AnimationStrings.rangedAttackTrigger);
+            animator.SetTrigger("rangedAttack");
         }
     }
 
