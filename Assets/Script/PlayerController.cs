@@ -239,8 +239,12 @@ public class PlayerController : MonoBehaviour
         if(context.started && currentVillager != null)
         {
             currentVillager.Interact(); // chiamo il metodo Interact() del villager corrente
+        }
+    }
+
     public void OnRangedAttack(InputAction.CallbackContext context)
-    {
+    {   if(!IsAlive || DialogueManager.IsDialogueOpen) return; // se il player è morto o c'è un dialogo aperto non può attaccare
+    
         Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove}");
         if (context.started && IsAlive && CanMove)
         {
