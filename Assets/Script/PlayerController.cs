@@ -230,6 +230,15 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
     }
 
+    
+    // metodo per rinteragire con i villager
+    private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {   if(!IsAlive) return; // se il player è morto non può interagire
+        if(context.started && currentVillager != null)
+        {
+            currentVillager.Interact(); // chiamo il metodo Interact() del villager corrente
     public void OnRangedAttack(InputAction.CallbackContext context)
     {
         Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove}");
@@ -254,4 +263,5 @@ public class PlayerController : MonoBehaviour
             projectile.Initialize(dir);
         }
     }
+
 }

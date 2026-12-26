@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Controlla un nemico volante con hover verso il player, attacco a distanza via Animation Event
+// Controlla un nemico volante con hover verso il player, pattugliamento, attacco a distanza via Animation Event
 // e sequenza di morte con caduta controllata fino al terreno prima di avviare l'animazione.
 [RequireComponent(typeof(Rigidbody2D), typeof(Animator))]
 public class FlyingEnemy : MonoBehaviour
@@ -16,15 +16,18 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float preferredDistanceX = 2.5f;          // Distanza orizzontale preferita rispetto al player
     [SerializeField] private float preferredHeightAbovePlayer = 3.5f;  // Quota desiderata sopra il player
     [SerializeField] private float knockbackDamping = 6f;              // Velocità con cui si smorza la spinta da colpo
+  
+    [Header("Patrol")]
+    [SerializeField] private bool enablePatrol = true;                 // Se attivo, pattuglia attorno a homePosition quando non vede il player
+    [SerializeField] private float patrolDistance = 2.0f;              // Raggio orizzontale di pattuglia (+/- rispetto a homePosition.x)
+    [SerializeField] private float patrolSpeed = 1.2f;                 // Velocità durante il pattugliamento
     [SerializeField] private float knockbackMultiplier = 1f;           // Moltiplicatore della spinta ricevuta
     [SerializeField] private float maxKnockbackSpeed = 9f;             // Limite massimo di velocità del knockback
 
     [Header("Attack")]
     [SerializeField] private Transform firePoint;                      // Punto di spawn del proiettile
     [SerializeField] private EnemyProjectile projectilePrefab;         // Prefab del proiettile sparato
-    [SerializeField] private float attackCooldown = 3.5f;              // Secondi tra un attacco e il successivo
-    [SerializeField] private float initialAttackDelay = 0.6f;          // Ritardo prima del primo sparo quando aggancia il player
-    [SerializeField] private float hitAttackLockDuration = 0.45f;      // Frazione di tempo in cui non può attaccare dopo un colpo
+    [SerializeField] private float attackCooldown = 2f;                // Secondi tra un attacco e il successivo
     [SerializeField] private string attackTriggerName = "Attack";      // Nome del Trigger nell'Animator per l'attacco
 
     [Header("Death")]
@@ -40,9 +43,8 @@ public class FlyingEnemy : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
     private Damageable damageable;
+    private Damageable playerDamageable;
     private float cooldownTimer;
-    private float hitAttackLockTimer;
-    private bool hadTargetLastFrame;
     private Vector2 externalVelocity;
     private Vector2 homePosition;
     private bool isFacingRight = true;
@@ -51,7 +53,6 @@ public class FlyingEnemy : MonoBehaviour
     private float deathTimer;
     private int lastHitFrame = -1;
     private int patrolDirection = 1;    // 1 = destra, -1 = sinistra
-    private Damageable playerDamageable;
 
     private bool HasValidAnimatorController =>
         animator != null && animator.runtimeAnimatorController != null;
@@ -89,22 +90,6 @@ public class FlyingEnemy : MonoBehaviour
         }
     }
 
-    private void OnEnable()
-    {
-        if (damageable != null)
-        {
-            damageable.damageableHit.AddListener(OnHit);
-        }
-    }
-
-    private void OnDisable()
-    {
-        if (damageable != null)
-        {
-            damageable.damageableHit.RemoveListener(OnHit);
-        }
-    }
-
     private void Update()
     {
         // Se è morto, blocca la logica di combattimento; la caduta viene gestita in FixedUpdate.
@@ -119,31 +104,12 @@ public class FlyingEnemy : MonoBehaviour
             cooldownTimer -= Time.deltaTime;
         }
 
-        if (hitAttackLockTimer > 0f)
-        {
-            hitAttackLockTimer -= Time.deltaTime;
-        }
-
         bool hasTarget = HasPlayerInZones();
-        if (hasTarget && !hadTargetLastFrame && cooldownTimer < initialAttackDelay)
-        {
-            cooldownTimer = initialAttackDelay;
-        }
-        hadTargetLastFrame = hasTarget;
-
         if (hasTarget && playerTransform != null)
         {
             FaceTarget(playerTransform.position.x);
 
-            bool isStaggered = hitAttackLockTimer > 0f || (damageable != null && damageable.isHit);
-            if (isStaggered)
-            {
-                if (HasValidAnimatorController)
-                {
-                    animator.ResetTrigger(attackTriggerName);
-                }
-            }
-            else if (cooldownTimer <= 0f)
+            if (cooldownTimer <= 0f)
             {
                 cooldownTimer = attackCooldown;
                 if (HasValidAnimatorController)
@@ -212,7 +178,7 @@ public class FlyingEnemy : MonoBehaviour
     // Chiamato da Animation Event durante la clip di attacco.
     public void SpawnProjectile()
     {
-        if (isDeadHandled || hitAttackLockTimer > 0f || projectilePrefab == null || firePoint == null)
+        if (isDeadHandled || projectilePrefab == null || firePoint == null)
         {
             return;
         }
@@ -231,6 +197,7 @@ public class FlyingEnemy : MonoBehaviour
         EnemyProjectile projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
         projectile.Initialize(aimDirection);
     }
+
     // Applica un knockback smorzato quando il nemico subisce danno.
     public void OnHit(int damage, Vector2 knockback)
     {
@@ -239,30 +206,7 @@ public class FlyingEnemy : MonoBehaviour
             return;
         }
 
-        // Evita doppio knockback nello stesso frame se OnHit è collegato anche nell'Inspector.
-        if (Time.frameCount == lastHitFrame)
-        {
-            return;
-        }
-        lastHitFrame = Time.frameCount;
-
-        hitAttackLockTimer = Mathf.Max(hitAttackLockTimer, hitAttackLockDuration);
-        if (cooldownTimer < hitAttackLockDuration)
-        {
-            cooldownTimer = hitAttackLockDuration;
-        }
-        if (HasValidAnimatorController)
-        {
-            animator.ResetTrigger(attackTriggerName);
-        }
-
-        Vector2 scaledKnockback = knockback * knockbackMultiplier;
-        externalVelocity = Vector2.ClampMagnitude(scaledKnockback, maxKnockbackSpeed);
-
-        if (rb != null)
-        {
-            rb.linearVelocity = externalVelocity;
-        }
+        externalVelocity = Vector2.ClampMagnitude(knockback * 0.4f, 4f);
     }
 
     private void HandleDeathOnce()
@@ -368,8 +312,9 @@ public class FlyingEnemy : MonoBehaviour
     }
 
     private bool HasPlayerInZones()
-    {   
-        if(playerDamageable != null && !playerDamageable.IsAlive){
+    {
+        if (playerDamageable != null && !playerDamageable.IsAlive)
+        {
             return false;
         }
 

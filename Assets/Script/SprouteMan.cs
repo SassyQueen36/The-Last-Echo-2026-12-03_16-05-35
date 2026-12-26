@@ -12,9 +12,9 @@ public class SprouteMan : MonoBehaviour
     public DetenctionZoneNear attackZoneNear;
 
     [Header("Range Attack")]
-    public DetenctionZoneNear attackZoneRange;
-    public GameObject projectilePrefab;
-    public Transform firePoint;
+    public DetenctionZoneNear attackZoneRange; 
+    public GameObject projectilePrefab;        
+    public Transform firePoint;                
 
     [Header("Alert Settings")]
     public float searchDuration = 1.5f; // quanto tempo resta in allerta prima di girarsi
@@ -22,8 +22,8 @@ public class SprouteMan : MonoBehaviour
     private bool wasAlerted = false;
 
     [Header("Target Lock Bubble")]
-    public float targetLockRadius = 8f; // bolla intorno al nemico entro cui mantiene il target
-    public float targetMemoryDuration = 3f; // secondi di memoria dopo l'uscita dalle zone
+    public float targetLockRadius = 8f;
+    public float targetMemoryDuration = 3f;
     private float targetMemoryTimer = 0f;
     private Transform lockedPlayerTransform;
     private Vector3 lastKnownPlayerPos;
@@ -67,7 +67,7 @@ public class SprouteMan : MonoBehaviour
             _walkDirection = value;
         }
     }
-    public bool _hasTarget = false;
+    public bool _hasTarget = false; 
     public bool HasTarget
     {
         get
@@ -130,6 +130,7 @@ public class SprouteMan : MonoBehaviour
 
     void Update()
     {
+    
         if (damageable != null && !damageable.IsAlive)
         {
             SetIntangible(true);
@@ -147,39 +148,8 @@ public class SprouteMan : MonoBehaviour
         Transform rangeTarget = GetValidTargetTransform(attackZoneRange);
         bool hasRangeTarget = !isAttacking && rangeTarget != null && IsPositionInFacingDirection(rangeTarget.position);
 
-        // aggiorna la bolla di target se il player è in una zona o dentro targetLockRadius
-        Transform visibleTarget = nearTarget != null ? nearTarget : rangeTarget;
-        if (visibleTarget != null)
-        {
-            LockOnTarget(visibleTarget);
-        }
-        else if (hasLockedTarget)
-        {
-            if (lockedPlayerTransform != null &&
-                lockedPlayerTransform.gameObject.activeInHierarchy &&
-                Vector2.Distance(transform.position, lockedPlayerTransform.position) <= targetLockRadius)
-            {
-                lastKnownPlayerPos = lockedPlayerTransform.position;
-                targetMemoryTimer = targetMemoryDuration;
-            }
-            else
-            {
-                targetMemoryTimer -= Time.deltaTime;
-                if (targetMemoryTimer <= 0f)
-                {
-                    ClearTargetLock();
-                }
-            }
-        }
-
-        // orienta il nemico verso l'ultima posizione nota finché ha memoria attiva (senza girarlo durante l'attacco)
-        if (hasLockedTarget && !isAttacking && !damageable.isHit && td.isGround)
-        {
-            FacePosition(lastKnownPlayerPos);
-        }
-
-        // mantiene solo il flag di allerta senza forzare flip casuali durante la pattuglia
-        if (nearTargetValid || hasRangeTarget || hasLockedTarget)
+        // se ti vede da vicino o da lontano resta in allerta, altrimenti dopo un breve timer si gira
+        if (HasTarget || hasRangeTarget)
         {
             wasAlerted = true;
             searchTimer = searchDuration;
@@ -189,6 +159,7 @@ public class SprouteMan : MonoBehaviour
             searchTimer -= Time.deltaTime;
             if (searchTimer <= 0f)
             {
+                FlipDirection();
                 wasAlerted = false;
             }
         }
@@ -201,29 +172,21 @@ public class SprouteMan : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isIntangible)
-        {
-            return;
-        }
-
-        bool hasCliffAhead = cliffDetectionZone != null && cliffDetectionZone.detectedColliders.Count == 0;
-
         // controllaimo se la direzione del tocco è sul muro e che sia sul terreno  
-        if (!IsCurrentlyAttacking() && td.isGround && (td.isOnWall || hasCliffAhead))
+        if (td.isGround && td.isOnWall)
         {
             // flippo la direzione
             FlipDirection();
         }
         if (!damageable.isHit)
         {
-            if (CanMove && !(td.isGround && hasCliffAhead))
+            if (CanMove)
                 // settiamo la velocity
                 rb.linearVelocity = new Vector2(walkSpeed * walkDVector.x, rb.linearVelocity.y);
             else
                 rb.linearVelocity = new Vector2(Mathf.Lerp(rb.linearVelocity.x, 0, walkStopRate), rb.linearVelocity.y);
         }
     }
-
     private void SetIntangible(bool intangible)
     {
         if (isIntangible == intangible)
@@ -253,6 +216,7 @@ public class SprouteMan : MonoBehaviour
 
     private void FlipDirection()
     {
+        // controlliamo la direzione 
         if (CurrentWalkDirection == WalkableDirection.Right)
         {
             CurrentWalkDirection = WalkableDirection.Left; // la flippo verso sx
@@ -275,21 +239,6 @@ public class SprouteMan : MonoBehaviour
         wasAlerted = true;
         searchTimer = searchDuration;
 
-        // se viene colpito, aggancia la bolla di target anche se era fuori dalle zone di detection
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
-        {
-            LockOnTarget(playerObj.transform);
-        }
-        else
-        {
-            hasLockedTarget = true;
-            targetMemoryTimer = targetMemoryDuration;
-            lastKnownPlayerPos = transform.position + new Vector3(-knockback.x, 0f, 0f);
-        }
-
-        WalkableDirection previousDirection = CurrentWalkDirection;
-
         // se viene colpito da dietro, si gira verso il player
         if (knockback.x > 0 && CurrentWalkDirection == WalkableDirection.Right)
         {
@@ -299,17 +248,11 @@ public class SprouteMan : MonoBehaviour
         {
             CurrentWalkDirection = WalkableDirection.Right;
         }
-
-        // se cambia direzione o non ha un bersaglio valido davanti, annulla l'attacco in corso
-        if (CurrentWalkDirection != previousDirection || !HasValidAttackTargetInDirection())
-        {
-            CancelAttack();
-        }
     }
 
     public void OnCliffDetected()
     {
-        if (td.isGround && !IsCurrentlyAttacking())
+        if (td.isGround)
         {
             FlipDirection();
         }
@@ -318,15 +261,7 @@ public class SprouteMan : MonoBehaviour
     // da chiamare tramite Animation Event nell'animazione sproute_rangeAttack
     public void FireProjectile()
     {
-        if (isIntangible || projectilePrefab == null || firePoint == null) return;
-
-        // se non ha più un bersaglio a distanza nella direzione in cui guarda, annulla lo sparo
-        Transform rangeTarget = GetValidTargetTransform(attackZoneRange);
-        if (rangeTarget == null || !IsPositionInFacingDirection(rangeTarget.position))
-        {
-            CancelAttack();
-            return;
-        }
+        if (projectilePrefab == null || firePoint == null) return;
 
         GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
         Projectile projectileScript = proj.GetComponent<Projectile>();
@@ -390,6 +325,12 @@ public class SprouteMan : MonoBehaviour
 
             if (playerLayer != -1 && col.gameObject.layer != playerLayer)
                 continue;
+            
+            Damageable targetDamageable = col.GetComponent<Damageable>();
+            if (targetDamageable != null && !targetDamageable.IsAlive)
+            {
+                continue;
+            }
 
             return col.transform;
         }
