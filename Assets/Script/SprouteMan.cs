@@ -11,10 +11,26 @@ public class SprouteMan : MonoBehaviour
     public float walkStopRate = 0.6f;
     public DetenctionZoneNear attackZoneNear;
 
+    [Header("Random Patrol Speed")]
+    public bool isDummy = false;
+    public float minWalkSpeed = 1.2f;
+    public float maxWalkSpeed = 4.2f;
+    public float minSpeedChangeTime = 0.8f;
+    public float maxSpeedChangeTime = 2.5f;
+    private float currentPatrolSpeed;
+    private float speedChangeTimer = 0f;
+
     [Header("Range Attack")]
     public DetenctionZoneNear attackZoneRange;
     public GameObject projectilePrefab;
     public Transform firePoint;
+
+    [Header("Fatigue Settings")]
+    public int attacksBeforeTired = 2; // dopo quanti attacchi si stanca
+    public float tiredDuration = 2.0f; // secondi in cui resta fermo/stanco
+    private int attackCount = 0;
+    private float tiredTimer = 0f;
+    private bool wasAttackingLastFrame = false;
 
     [Header("Alert Settings")]
     public float searchDuration = 1.5f; // quanto tempo resta in allerta prima di girarsi
@@ -80,6 +96,34 @@ public class SprouteMan : MonoBehaviour
         }
     }
 
+    private bool _hasRangeTarget = false;
+    public bool HasRangeTarget
+    {
+        get
+        {
+            return _hasRangeTarget;
+        }
+        private set
+        {
+            _hasRangeTarget = value;
+            animator.SetBool(AnimationStrings.hasRangeTarget, value);
+        }
+    }
+
+    private bool _isTired = false;
+    public bool IsTired
+    {
+        get
+        {
+            return _isTired;
+        }
+        private set
+        {
+            _isTired = value;
+            animator.SetBool(AnimationStrings.isTired, value);
+        }
+    }
+
     public bool CanMove
     {
         get
@@ -124,6 +168,8 @@ public class SprouteMan : MonoBehaviour
             _walkDirection = WalkableDirection.Right;
             walkDVector = Vector2.right;
         }
+
+        PickNewPatrolSpeed();
     }
 
     void Update()
@@ -134,16 +180,47 @@ public class SprouteMan : MonoBehaviour
             return;
         }
 
+        if (isDummy)
+        {
+            HasTarget = false;
+            HasRangeTarget = false;
+            return;
+        }
+
         bool isAttacking = IsCurrentlyAttacking();
+
+        // Quando termina un attacco (passa da attacking = true a false), incrementa il contatore
+        if (wasAttackingLastFrame && !isAttacking)
+        {
+            attackCount++;
+            if (attackCount >= attacksBeforeTired)
+            {
+                IsTired = true;
+                tiredTimer = tiredDuration;
+                attackCount = 0;
+            }
+        }
+        wasAttackingLastFrame = isAttacking;
+
+        // Gestisce la durata della stanchezza
+        if (IsTired)
+        {
+            tiredTimer -= Time.deltaTime;
+            if (tiredTimer <= 0f)
+            {
+                IsTired = false;
+            }
+        }
 
         // controlla se il player è nel range vicino (solo se la zona contiene un target valido)
         Transform nearTarget = GetValidTargetTransform(attackZoneNear);
-        bool nearTargetValid = nearTarget != null;
+        bool nearTargetValid = !IsTired && nearTarget != null;
         HasTarget = nearTargetValid;
 
         // controlla se il player è nel range a distanza (annullato se sta già attaccando o non è nella direzione corretta)
         Transform rangeTarget = GetValidTargetTransform(attackZoneRange);
-        bool hasRangeTarget = !isAttacking && rangeTarget != null && IsPositionInFacingDirection(rangeTarget.position);
+        bool hasRangeTarget = !IsTired && !isAttacking && rangeTarget != null && IsPositionInFacingDirection(rangeTarget.position);
+        HasRangeTarget = hasRangeTarget;
 
         // aggiorna la bolla di target se il player è in una zona o dentro targetLockRadius
         Transform visibleTarget = nearTarget != null ? nearTarget : rangeTarget;
@@ -191,6 +268,16 @@ public class SprouteMan : MonoBehaviour
             }
         }
 
+        // se non ci vede, varia la velocità di pattuglia a intervalli casuali
+        if (!hasLockedTarget && !nearTargetValid && !hasRangeTarget)
+        {
+            speedChangeTimer -= Time.deltaTime;
+            if (speedChangeTimer <= 0f)
+            {
+                PickNewPatrolSpeed();
+            }
+        }
+
         if (AttackCoolDown > 0)
         {
             AttackCoolDown -= Time.deltaTime;
@@ -204,22 +291,48 @@ public class SprouteMan : MonoBehaviour
             return;
         }
 
+        if (isDummy)
+        {
+            if (!damageable.isHit)
+            {
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            }
+            return;
+        }
+
         bool hasCliffAhead = cliffDetectionZone != null && cliffDetectionZone.detectedColliders.Count == 0;
 
         // controlliamo se la direzione del tocco è sul muro e che sia sul terreno  
         if (!IsCurrentlyAttacking() && td.isGround && (td.isOnWall || hasCliffAhead))
         {
+            if ((hasCliffAhead || td.isOnWall) && hasLockedTarget)
+            {
+                ClearTargetLock();
+                CancelAttack();
+                wasAlerted = false;
+                searchTimer = 0f;
+            }
+
             // flippo la direzione
             FlipDirection();
         }
         if (!damageable.isHit)
         {
-            if (CanMove && !(td.isGround && hasCliffAhead))
+            if (CanMove && !IsTired && !(td.isGround && hasCliffAhead))
+            {
+                float activeSpeed = hasLockedTarget ? walkSpeed : currentPatrolSpeed;
                 // settiamo la velocity
-                rb.linearVelocity = new Vector2(walkSpeed * walkDVector.x, rb.linearVelocity.y);
+                rb.linearVelocity = new Vector2(activeSpeed * walkDVector.x, rb.linearVelocity.y);
+            }
             else
                 rb.linearVelocity = new Vector2(Mathf.Lerp(rb.linearVelocity.x, 0, walkStopRate), rb.linearVelocity.y);
         }
+    }
+
+    private void PickNewPatrolSpeed()
+    {
+        currentPatrolSpeed = UnityEngine.Random.Range(minWalkSpeed, maxWalkSpeed);
+        speedChangeTimer = UnityEngine.Random.Range(minSpeedChangeTime, maxSpeedChangeTime);
     }
 
     private void SetIntangible(bool intangible)
@@ -269,6 +382,20 @@ public class SprouteMan : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
 
+        WalkableDirection previousDirection = CurrentWalkDirection;
+
+        // se viene colpito da dietro, si gira verso il player
+        if (knockback.x > 0 && CurrentWalkDirection == WalkableDirection.Right)
+        {
+            CurrentWalkDirection = WalkableDirection.Left;
+        }
+        else if (knockback.x < 0 && CurrentWalkDirection == WalkableDirection.Left)
+        {
+            CurrentWalkDirection = WalkableDirection.Right;
+        }
+
+        if (isDummy) return;
+
         // attiva lo stato di allerta quando viene colpito
         wasAlerted = true;
         searchTimer = searchDuration;
@@ -286,18 +413,6 @@ public class SprouteMan : MonoBehaviour
             lastKnownPlayerPos = transform.position + new Vector3(-knockback.x, 0f, 0f);
         }
 
-        WalkableDirection previousDirection = CurrentWalkDirection;
-
-        // se viene colpito da dietro, si gira verso il player
-        if (knockback.x > 0 && CurrentWalkDirection == WalkableDirection.Right)
-        {
-            CurrentWalkDirection = WalkableDirection.Left;
-        }
-        else if (knockback.x < 0 && CurrentWalkDirection == WalkableDirection.Left)
-        {
-            CurrentWalkDirection = WalkableDirection.Right;
-        }
-
         // se cambia direzione o non ha un bersaglio valido davanti, annulla l'attacco in corso
         if (CurrentWalkDirection != previousDirection || !HasValidAttackTargetInDirection())
         {
@@ -307,8 +422,18 @@ public class SprouteMan : MonoBehaviour
 
     public void OnCliffDetected()
     {
+        if (isDummy) return;
+
         if (td.isGround && !IsCurrentlyAttacking())
         {
+            if (hasLockedTarget)
+            {
+                ClearTargetLock();
+                CancelAttack();
+                wasAlerted = false;
+                searchTimer = 0f;
+            }
+
             FlipDirection();
         }
     }
@@ -316,7 +441,7 @@ public class SprouteMan : MonoBehaviour
     // da chiamare tramite Animation Event nell'animazione sproute_rangeAttack
     public void FireProjectile()
     {
-        if (isIntangible || projectilePrefab == null || firePoint == null) return;
+        if (isDummy || isIntangible || projectilePrefab == null || firePoint == null) return;
 
         // se non ha più un bersaglio a distanza nella direzione in cui guarda, annulla lo sparo
         Transform rangeTarget = GetValidTargetTransform(attackZoneRange);
@@ -424,5 +549,6 @@ public class SprouteMan : MonoBehaviour
     private void CancelAttack()
     {
         HasTarget = false;
+        HasRangeTarget = false;
     }
 }

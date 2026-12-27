@@ -381,10 +381,18 @@ MonoBehaviour:
   walkSpeed: 3.5
   walkStopRate: 0.6
   attackZoneNear: {fileID: 1001981296229969270}
+  minWalkSpeed: 1.2
+  maxWalkSpeed: 4.2
+  minSpeedChangeTime: 0.8
+  maxSpeedChangeTime: 2.5
   attackZoneRange: {fileID: 983837873235358793}
   projectilePrefab: {fileID: 1361630940134658273, guid: 051b1610971510940ae4f050a21359bc, type: 3}
   firePoint: {fileID: 334604806945344573}
+  attacksBeforeTired: 2
+  tiredDuration: 3
   searchDuration: 1.5
+  targetLockRadius: 8
+  targetMemoryDuration: 3
   _hasTarget: 0
 --- !u!114 &14707764658423672
 MonoBehaviour:
