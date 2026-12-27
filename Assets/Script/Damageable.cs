@@ -111,6 +111,7 @@ public class Damageable : MonoBehaviour
         {
             Health -= damage;
             isInvicible = true;
+            Debug.Log($"[CHI MI HA COLPITO] {gameObject.name} ha preso {damage} danni!\n{System.Environment.StackTrace}");
 
             // fai la notify agli altri componenti che è stato colpito e mandalo al contraccolpo
             // il punto interrogativo serve a capire se conosciamo o meno 

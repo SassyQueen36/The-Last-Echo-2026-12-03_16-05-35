@@ -8,5 +8,6 @@ public class CharacterEvents
     public static UnityAction <GameObject,int> characterDamaged;
     // l'oggetto che ha preso vita e la vita  che effettivamente ha recuperato
     public static UnityAction<GameObject, int> characterHealed;
+    public static UnityAction<GameObject, int> arrowsPickedUp;
 
 }

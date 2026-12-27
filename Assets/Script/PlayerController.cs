@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,13 +16,20 @@ public class PlayerController : MonoBehaviour
     [Header("Bow Attack")]
     public GameObject projectilePrefab;
     public Transform launchPoint;
+    public float bowCooldown = 0.6f; // secondi di attesa tra una freccia e l'altra
+    public int maxArrows = 20;
+    public int currentArrows = 10;
+    public TMP_Text arrowCountText;
+    private float nextBowTime = 0f; // serve per evitare lo spam delle frecce
 
     Damageable damageable;
     Touching_Directions touchingD;
 
     Vector2 moveInput;
     bool canSlide = true;
+    private bool isGameOver = false;
 
+    // calcola la velocità attuale in base a cosa sta facendo il player
     public float CurrentMoveSpeed
     {
         get
@@ -103,6 +111,7 @@ public class PlayerController : MonoBehaviour
         }
         private set
         {
+            // se cambia direzione flippo lo sprite sull'asse X
             if (_isFacingRight != value)
             {
                 transform.localScale *= new Vector2(-1, 1);
@@ -128,10 +137,40 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
         damageable = GetComponent<Damageable>();
+        UpdateArrowUI(); // aggiorna subito la scritta delle frecce all'avvio
+    }
+
+    private void Update()
+    {
+        if (!IsAlive && !isGameOver)
+        {
+            isGameOver = true;
+            StartCoroutine(FreezeGameAfterDeath());
+        }
+    }
+
+    private IEnumerator FreezeGameAfterDeath()
+    {
+        // fermo subito il player sull'asse X così i nemici non lo spingono giù
+        rb.linearVelocity = Vector2.zero;
+        rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+
+        // aspetta che finisca l'animazione di morte (regola i secondi se serve)
+        yield return new WaitForSecondsRealtime(1.0f);
+
+        Time.timeScale = 0f; // blocca tutto il gioco
+
+        // attiva lo schermo grigio, la scritta WASTED e i due pulsanti
+        GameOverUI gameOverUI = FindFirstObjectByType<GameOverUI>();
+        if (gameOverUI != null)
+        {
+            gameOverUI.ShowGameOver();
+        }
     }
 
     private void FixedUpdate()
     {
+        // se sta prendendo danno non sovrascrivo la spinta del knockback
         if (!damageable.isHit)
         {
             rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
@@ -204,6 +243,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // gestisce durata e cooldown della scivolata
     private IEnumerator SlideRoutine()
     {
         canSlide = false;
@@ -227,44 +267,111 @@ public class PlayerController : MonoBehaviour
 
     public void onHit(int damage, Vector2 knockback)
     {
+        if (!IsAlive) return;
         rb.linearVelocity = new Vector2(knockback.x, rb.linearVelocity.y + knockback.y);
     }
 
-    
-    // metodo per rinteragire con i villager
-    private VillagerInteract currentVillager; // è un rifermineto al villager con cui volgiamo avere un interazione
+
+    // metodo per interagire con entrambi i tipi di villager
+    private VillagerInteract currentInteractVillager;
+    private VillagerDialogue currentDialogueVillager;
 
     public void OnInteract(InputAction.CallbackContext context)
-    {   if(!IsAlive) return; // se il player è morto non può interagire
-        if(context.started && currentVillager != null)
+    {
+        if (!IsAlive) return; // se il player è morto non può interagire
+        if (context.started)
         {
-            currentVillager.Interact(); // chiamo il metodo Interact() del villager corrente
+            if (currentInteractVillager != null)
+            {
+                Debug.Log("Interact started!");
+                currentInteractVillager.Interact();
+            }
+            else if (currentDialogueVillager != null)
+            {
+                Debug.Log("Interact started!");
+                currentDialogueVillager.TriggerDialogue(); // chiamo il metodo TriggerDialogue() del villager corrente
+            }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent(out VillagerInteract interactVillager))
+        {
+            currentInteractVillager = interactVillager;
+        }
+
+        if (collision.TryGetComponent(out VillagerDialogue dialogueVillager))
+        {
+            currentDialogueVillager = dialogueVillager;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent(out VillagerInteract interactVillager) && interactVillager == currentInteractVillager)
+        {
+            currentInteractVillager = null;
+        }
+
+        if (collision.TryGetComponent(out VillagerDialogue dialogueVillager) && dialogueVillager == currentDialogueVillager)
+        {
+            currentDialogueVillager = null;
         }
     }
 
     public void OnRangedAttack(InputAction.CallbackContext context)
-    {   if(!IsAlive || DialogueManager.IsDialogueOpen) return; // se il player è morto o c'è un dialogo aperto non può attaccare
-    
-        Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove}");
-        if (context.started && IsAlive && CanMove)
+    {
+        if (!IsAlive || DialogueManager.IsDialogueOpen) return; // se il player è morto o c'è un dialogo aperto non può attaccare
+        Debug.Log($"[BOW] phase={context.phase} IsAlive={IsAlive} DialogueOpen={DialogueManager.IsDialogueOpen} CanMove={CanMove} arrows={currentArrows}/{maxArrows} timeOK={Time.time >= nextBowTime}");
+
+        Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove} arrows={currentArrows}/{maxArrows}");
+        // controllo anche il cooldown e se ho almeno una freccia
+        if (context.started && IsAlive && CanMove && Time.time >= nextBowTime && currentArrows > 0)
         {
+            nextBowTime = Time.time + bowCooldown;
             animator.SetTrigger("rangedAttack");
         }
     }
 
+    // chiamato dall'animation event quando parte la freccia
     public void FireProjectile()
     {
-        if (projectilePrefab == null || launchPoint == null)
+        if (projectilePrefab == null || launchPoint == null || currentArrows <= 0)
         {
             return;
         }
 
+        currentArrows--; // scalo la freccia solo quando la spara davvero
+        UpdateArrowUI();
         GameObject proj = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
         Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
 
         if (proj.TryGetComponent(out PlayerProjectile projectile))
         {
             projectile.Initialize(dir);
+        }
+    }
+
+    // aggiunge frecce alla faretra, ritorna false se è già piena
+    public bool AddArrows(int amount)
+    {
+        if (currentArrows >= maxArrows)
+        {
+            return false;
+        }
+
+        currentArrows = Mathf.Min(currentArrows + amount, maxArrows);
+        UpdateArrowUI();
+        CharacterEvents.arrowsPickedUp?.Invoke(gameObject, amount); // fa partire la scritta verde in UI
+        return true;
+    }
+
+    private void UpdateArrowUI()
+    {
+        if (arrowCountText != null)
+        {
+            arrowCountText.text = $"{currentArrows}/{maxArrows}";
         }
     }
 
