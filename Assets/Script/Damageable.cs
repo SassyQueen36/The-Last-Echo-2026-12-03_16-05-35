@@ -48,6 +48,7 @@ public class Damageable : MonoBehaviour
     private bool _isAlive = true;
     [SerializeField]
     private bool isInvicible = false;
+    public bool isSlideInvincible = false;
     private float timeSinceHit = 0;
     [SerializeField]
     private float invincibilityTime = 0.25f;
@@ -93,7 +94,7 @@ public class Damageable : MonoBehaviour
         {
             if (timeSinceHit > invincibilityTime)
             {
-                // se il timer dell'invicibilità è maggiore del limite allora farlo tornare hittable
+                // se il timer dell'invincibilità è maggiore del limite allora farlo tornare hittable
                 isInvicible = false;
                 timeSinceHit = 0;
                 isHit = false;
@@ -107,7 +108,7 @@ public class Damageable : MonoBehaviour
 
     public bool Hit(int damage, Vector2 knockBack)
     {
-        if (IsAlive && !isInvicible)
+        if (IsAlive && !isInvicible && !isSlideInvincible)
         {
             Health -= damage;
             isInvicible = true;

@@ -41,15 +41,19 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
 
-        hasHit = true;
-
         Damageable targetDamageable = collision.GetComponentInParent<Damageable>();
         if (targetDamageable != null)
         {
+            if (targetDamageable.isSlideInvincible)
+            {
+                return;
+            }
+
             Vector2 appliedKnockback = new Vector2(moveDirection.x * Mathf.Abs(knockback.x), knockback.y);
             targetDamageable.Hit(damage, appliedKnockback);
         }
 
+        hasHit = true;
         Destroy(gameObject);
     }
 }

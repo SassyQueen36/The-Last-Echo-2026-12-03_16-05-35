@@ -18,6 +18,7 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float knockbackDamping = 6f;              // Velocità con cui si smorza la spinta da colpo
     [SerializeField] private float knockbackMultiplier = 1f;           // Moltiplicatore della spinta ricevuta
     [SerializeField] private float maxKnockbackSpeed = 9f;             // Limite massimo di velocità del knockback
+    [SerializeField] private float investigateDuration = 3f;           // Secondi in cui si sposta verso la zona del colpo ricevuto
 
     [Header("Patrol")]
     [SerializeField] private bool enablePatrol = true;                 // Se attivo, pattuglia attorno a homePosition quando non vede il player
@@ -57,6 +58,9 @@ public class FlyingEnemy : MonoBehaviour
     private float deathTimer;
     private int lastHitFrame = -1;
     private int patrolDirection = 1;    // 1 = destra, -1 = sinistra
+    private bool isInvestigatingHit;
+    private Vector2 investigatePosition;
+    private float investigateTimer;
 
     private bool HasValidAnimatorController =>
         animator != null && animator.runtimeAnimatorController != null;
@@ -129,6 +133,15 @@ public class FlyingEnemy : MonoBehaviour
             hitAttackLockTimer -= Time.deltaTime;
         }
 
+        if (investigateTimer > 0f)
+        {
+            investigateTimer -= Time.deltaTime;
+            if (investigateTimer <= 0f)
+            {
+                isInvestigatingHit = false;
+            }
+        }
+
         bool hasTarget = HasPlayerInZones();
         if (hasTarget && !hadTargetLastFrame && cooldownTimer < initialAttackDelay)
         {
@@ -138,6 +151,9 @@ public class FlyingEnemy : MonoBehaviour
 
         if (hasTarget && playerTransform != null)
         {
+            isInvestigatingHit = false;
+            investigateTimer = 0f;
+
             FaceTarget(playerTransform.position.x);
 
             bool isStaggered = hitAttackLockTimer > 0f || (damageable != null && damageable.isHit);
@@ -199,6 +215,19 @@ public class FlyingEnemy : MonoBehaviour
                 if (toTarget.magnitude > 0.15f)
                 {
                     desiredVelocity = Vector2.ClampMagnitude(toTarget * hoverSpeed, hoverSpeed);
+                }
+            }
+            else if (isInvestigatingHit)
+            {
+                FaceTarget(investigatePosition.x);
+                Vector2 toHitZone = investigatePosition - rb.position;
+                if (toHitZone.magnitude > 0.2f)
+                {
+                    desiredVelocity = Vector2.ClampMagnitude(toHitZone * hoverSpeed, hoverSpeed);
+                }
+                else
+                {
+                    isInvestigatingHit = false;
                 }
             }
             else if (enablePatrol && patrolDistance > 0.01f)
@@ -283,6 +312,19 @@ public class FlyingEnemy : MonoBehaviour
         {
             animator.ResetTrigger(attackTriggerName);
         }
+
+        // Salva la zona da cui è arrivato il colpo per raggiungerla una volta terminato il knockback.
+        if (playerTransform != null)
+        {
+            investigatePosition = new Vector2(playerTransform.position.x, Mathf.Min(playerTransform.position.y + preferredHeightAbovePlayer, homePosition.y + 1.0f));
+        }
+        else
+        {
+            Vector2 hitDir = knockback.sqrMagnitude > 0.0001f ? -knockback.normalized : Vector2.right * (isFacingRight ? 1f : -1f);
+            investigatePosition = rb.position + hitDir * preferredDistanceX;
+        }
+        isInvestigatingHit = true;
+        investigateTimer = investigateDuration;
 
         Vector2 scaledKnockback = knockback * knockbackMultiplier;
         externalVelocity = Vector2.ClampMagnitude(scaledKnockback, maxKnockbackSpeed);
