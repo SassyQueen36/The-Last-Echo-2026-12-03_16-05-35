@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
     Vector2 moveInput;
     bool canSlide = true;
     private bool isGameOver = false;
+    private bool isPointerOverUI = false;
     private int playerLayer;
     private int enemyLayer;
 
@@ -152,6 +153,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        isPointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
         if (!IsAlive && !isGameOver)
         {
             isGameOver = true;
@@ -187,7 +190,7 @@ public class PlayerController : MonoBehaviour
         }
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
 
-        if(!IsAlive ||DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); // setto la velocità a 0 se ci sono dialoghi o l'inventario aperto
             isMoving = false;
@@ -197,8 +200,8 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnMove(InputAction.CallbackContext context)
-    {   
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si muove il player
+    {
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si muove il player
         moveInput = context.ReadValue<Vector2>();
         if (IsAlive)
         {
@@ -225,8 +228,8 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnRun(InputAction.CallbackContext context)
-    {   
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non puo correre
+    {
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non puo correre
 
         if (context.started)
         {
@@ -240,8 +243,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può saltare
-        
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può saltare
+
         if (context.started && touchingD.isGround && CanMove)
         {
             animator.SetTrigger(AnimationStrings.jump);
@@ -251,7 +254,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnSlide(InputAction.CallbackContext context)
     {
-        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può scivolare
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può scivolare
 
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
@@ -260,8 +263,8 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {   
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+    {
+        if (isPointerOverUI)
         {
             return; // ignora l'attacco 
         }
