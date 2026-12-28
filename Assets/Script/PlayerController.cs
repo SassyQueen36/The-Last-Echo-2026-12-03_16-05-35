@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Touching_Directions), typeof(Damageable))]
 public class PlayerController : MonoBehaviour
@@ -170,7 +171,7 @@ public class PlayerController : MonoBehaviour
         Time.timeScale = 0f; // blocca tutto il gioco
 
         // attiva lo schermo grigio, la scritta WASTED e i due pulsanti
-        GameOverUI gameOverUI = FindFirstObjectByType<GameOverUI>();
+        GameOverUI gameOverUI = FindAnyObjectByType<GameOverUI>();
         if (gameOverUI != null)
         {
             gameOverUI.ShowGameOver();
@@ -185,10 +186,19 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
         }
         animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
+
+        if(!IsAlive ||DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); // setto la velocità a 0 se ci sono dialoghi o l'inventario aperto
+            isMoving = false;
+            isRunning = false;
+            return;
+        }
     }
 
     public void OnMove(InputAction.CallbackContext context)
-    {
+    {   
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si muove il player
         moveInput = context.ReadValue<Vector2>();
         if (IsAlive)
         {
@@ -215,7 +225,9 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnRun(InputAction.CallbackContext context)
-    {
+    {   
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non puo correre
+
         if (context.started)
         {
             isRunning = true;
@@ -228,6 +240,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può saltare
+        
         if (context.started && touchingD.isGround && CanMove)
         {
             animator.SetTrigger(AnimationStrings.jump);
@@ -237,6 +251,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnSlide(InputAction.CallbackContext context)
     {
+        if(!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si può scivolare
+
         if (context.started && canSlide && !isSliding && touchingD.isGround && CanMove)
         {
             StartCoroutine(SlideRoutine());
@@ -244,7 +260,12 @@ public class PlayerController : MonoBehaviour
     }
 
     public void OnAttack(InputAction.CallbackContext context)
-    {
+    {   
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return; // ignora l'attacco 
+        }
+
         if (context.started && IsAlive)
         {
             animator.SetTrigger(AnimationStrings.AttackTrigger);

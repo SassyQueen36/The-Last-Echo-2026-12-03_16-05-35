@@ -30,6 +30,18 @@ public class TutorialZone : MonoBehaviour
 
     private void Update()
     {
+        if (DialogueManager.IsDialogueOpen)
+        {
+            // se il dialogo è aperto
+            if(activeZone == this || !isCompleted)
+            // e se la zon del tutorial non è completa 
+            {
+                ForceHide(); // forzo la chiusura per lasciare lo spazio al dialogo
+                if(activeZone == this) activeZone = null;
+            }
+            return;
+        }
+
         if (!canCheckKeys || isCompleted) return;
 
         if (Keyboard.current != null)
@@ -72,7 +84,7 @@ public class TutorialZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isTriggered || isCompleted) return;
+        if (isTriggered || isCompleted || DialogueManager.IsDialogueOpen) return;
 
         if (collision.CompareTag("Player") && promptCanvasGroup != null)
         {
