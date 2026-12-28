@@ -28,6 +28,8 @@ public class PlayerController : MonoBehaviour
     Vector2 moveInput;
     bool canSlide = true;
     private bool isGameOver = false;
+    private int playerLayer;
+    private int enemyLayer;
 
     // calcola la velocità attuale in base a cosa sta facendo il player
     public float CurrentMoveSpeed
@@ -137,7 +139,14 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
         damageable = GetComponent<Damageable>();
+        playerLayer = LayerMask.NameToLayer("Player");
+        enemyLayer = LayerMask.NameToLayer("Enemy");
         UpdateArrowUI(); // aggiorna subito la scritta delle frecce all'avvio
+    }
+
+    private void OnDisable()
+    {
+        SetSlideInvincibility(false);
     }
 
     private void Update()
@@ -248,13 +257,28 @@ public class PlayerController : MonoBehaviour
     {
         canSlide = false;
         isSliding = true;
+        SetSlideInvincibility(true);
 
         yield return new WaitForSeconds(slideDuration);
 
         isSliding = false;
+        SetSlideInvincibility(false);
 
         yield return new WaitForSeconds(slideCooldown);
         canSlide = true;
+    }
+
+    private void SetSlideInvincibility(bool active)
+    {
+        if (playerLayer != -1 && enemyLayer != -1)
+        {
+            Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, active);
+        }
+
+        if (damageable != null)
+        {
+            damageable.isSlideInvincible = active;
+        }
     }
 
     public bool CanMove
