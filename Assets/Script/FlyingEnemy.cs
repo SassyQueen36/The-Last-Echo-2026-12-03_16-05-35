@@ -123,6 +123,15 @@ public class FlyingEnemy : MonoBehaviour
             return;
         }
 
+        if (DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            if (HasValidAnimatorController)
+            {
+                animator.ResetTrigger(attackTriggerName);
+            }
+            return;
+        }
+
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.deltaTime;
@@ -191,6 +200,14 @@ public class FlyingEnemy : MonoBehaviour
                 UpdateDeathFallFixed();
             }
             else if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
+            return;
+        }
+        if (DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
             }
@@ -267,7 +284,12 @@ public class FlyingEnemy : MonoBehaviour
 
     // Chiamato da Animation Event durante la clip di attacco.
     public void SpawnProjectile()
-    {
+    {   
+        if (DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            return;
+        }
+
         if (isDeadHandled || hitAttackLockTimer > 0f || projectilePrefab == null || firePoint == null)
         {
             return;

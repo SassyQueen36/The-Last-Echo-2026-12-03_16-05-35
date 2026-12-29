@@ -218,12 +218,17 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // non si muove il player
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            moveInput = Vector2.zero;
+            isMoving = false;
+            return;
+        }
+
         moveInput = context.ReadValue<Vector2>();
         if (IsAlive)
         {
             isMoving = moveInput != Vector2.zero;
-
             SetFacingDirection(moveInput);
         }
         else
@@ -385,7 +390,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnRangedAttack(InputAction.CallbackContext context)
     {
-        if (!IsAlive || DialogueManager.IsDialogueOpen) return; // se il player è morto o c'è un dialogo aperto non può attaccare
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // se il player è morto o c'è un dialogo aperto non può attaccare
         Debug.Log($"[BOW] phase={context.phase} IsAlive={IsAlive} DialogueOpen={DialogueManager.IsDialogueOpen} CanMove={CanMove} arrows={currentArrows}/{maxArrows} timeOK={Time.time >= nextBowTime}");
 
         Debug.Log($"[BOW] started={context.started} IsAlive={IsAlive} CanMove={CanMove} arrows={currentArrows}/{maxArrows}");
