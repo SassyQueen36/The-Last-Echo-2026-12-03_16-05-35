@@ -23,6 +23,9 @@ public class ScenePortal : MonoBehaviour
 
     private IEnumerator LoadSceneAsync()
     {
+        // chiude subito eventuale prompt tutorial ancora aperto
+        TutorialZone.HideActiveTutorial();
+
         // ferma completamente il tempo di gioco (player, nemici, fisica, proiettili)
         Time.timeScale = 0f;
 

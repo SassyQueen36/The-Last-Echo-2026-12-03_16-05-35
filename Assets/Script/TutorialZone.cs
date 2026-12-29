@@ -101,6 +101,15 @@ public class TutorialZone : MonoBehaviour
         }
     }
 
+    public static void HideActiveTutorial()
+    {
+        if (activeZone != null)
+        {
+            activeZone.ForceHide();
+            activeZone = null;
+        }
+    }
+
     private void ForceHide()
     {
         isCompleted = true;

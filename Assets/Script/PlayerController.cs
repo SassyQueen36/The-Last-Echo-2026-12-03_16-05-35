@@ -437,5 +437,22 @@ public class PlayerController : MonoBehaviour
             arrowCountText.text = $"{currentArrows}/{maxArrows}";
         }
     }
+    public void TriggerInstantGameOver()
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+
+        rb.linearVelocity = Vector2.zero;
+        rb.gravityScale = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+
+        Time.timeScale = 0f;
+
+        GameOverUI gameOverUI = FindAnyObjectByType<GameOverUI>();
+        if (gameOverUI != null)
+        {
+            gameOverUI.ShowGameOver();
+        }
+    }
 
 }
