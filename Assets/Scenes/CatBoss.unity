@@ -17688,6 +17688,7 @@ MonoBehaviour:
   - {fileID: 1901275661}
   dialoguePanel: {fileID: 1677776840}
   dialogueLines:
+  - '"Ciao viaggiatore, come posso aiutarti?"'
   - ...Hai davvero attraversato il villaggio tutto intero.
   - Quelle creature le ho fatte entrare io, eppure sei riuscito a spazzarle via come polvere.
   - Tanta fatica per salvare un cumulo di rovine... Che seccatura.

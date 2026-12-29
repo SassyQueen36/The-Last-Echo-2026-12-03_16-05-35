@@ -179,6 +179,13 @@ public class SprouteMan : MonoBehaviour
             SetIntangible(true);
             return;
         }
+        // se c'è un dialogo aperto o l'inventario aperto, il nemico non può attaccare
+        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            HasTarget = false;
+            HasRangeTarget = false;
+            return;
+        }
 
         if (isDummy)
         {
@@ -288,6 +295,12 @@ public class SprouteMan : MonoBehaviour
     {
         if (isIntangible)
         {
+            return;
+        }
+        // ferma la fisic del nemico se c'è un dialogo aperto o l'inventario aperto
+        if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
         }
 
@@ -440,7 +453,7 @@ public class SprouteMan : MonoBehaviour
 
     // da chiamare tramite Animation Event nell'animazione sproute_rangeAttack
     public void FireProjectile()
-    {
+    {   if(DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory) return; // se c'è un dialogo aperto o l'inventario aperto, il nemico non può attaccare
         if (isDummy || isIntangible || projectilePrefab == null || firePoint == null) return;
 
         // se non ha più un bersaglio a distanza nella direzione in cui guarda, annulla lo sparo

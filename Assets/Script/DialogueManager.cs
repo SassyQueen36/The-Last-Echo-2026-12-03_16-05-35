@@ -21,7 +21,7 @@ public class DialogueManager : MonoBehaviour
 
     private Queue<string> sentences = new Queue<string>(); // creo una coda per i messaggi
     public bool IsDialogueActive { get; private set; } = false;
-    public static bool IsDialogueOpen { get; private set; }
+    public static bool IsDialogueOpen { get; private set; } = false;
 
     private void Start()
     {
@@ -44,7 +44,7 @@ public class DialogueManager : MonoBehaviour
         IsDialogueOpen = true;
         isTyping = false;
 
-        Time.timeScale = 0f; // serve per metter in pausa il gioco quado apro un dialogo
+        // Time.timeScale = 0f; // serve per metter in pausa il gioco quado apro un dialogo
 
         if (portraitImage != null)
         {
@@ -107,7 +107,7 @@ public class DialogueManager : MonoBehaviour
         IsDialogueActive = false;
         dialoguePanel.SetActive(false);
         IsDialogueOpen = false;
-        Time.timeScale = 1f;
+        // Time.timeScale = 1f;
     }
 
     private IEnumerator TypeSentence(string sentence)
