@@ -388,7 +388,7 @@ MonoBehaviour:
   minSpeedChangeTime: 0.8
   maxSpeedChangeTime: 2.5
   attackZoneRange: {fileID: 983837873235358793}
-  projectilePrefab: {fileID: 4979253926296837802, guid: 34cf0ded364dc454283d25595e413c16, type: 3}
+  projectilePrefab: {fileID: 1361630940134658273, guid: 051b1610971510940ae4f050a21359bc, type: 3}
   firePoint: {fileID: 334604806945344573}
   attacksBeforeTired: 2
   tiredDuration: 3
