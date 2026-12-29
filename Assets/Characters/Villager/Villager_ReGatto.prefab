@@ -93,6 +93,10 @@ PrefabInstance:
       value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7011310829072953250, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7011310829072953250, guid: 2757bc90224195d4e9715abe34ab556b, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 957309357, guid: ffa09e08d2abe5847ac71d0ebbf5388f, type: 3}
@@ -156,6 +160,11 @@ MonoBehaviour:
   villagerName: Re Gatto
   portrait: {fileID: 957309357, guid: ffa09e08d2abe5847ac71d0ebbf5388f, type: 3}
   dialogueLines:
-  - '"Viaggiatore, hai dimostrato coraggio e onore liberando il villaggio dalla minaccia"'
+  - '"Viaggiatore, hai dimostrato coraggio e onore liberando il villaggio dalla minaccia."'
   - '"Puoi passare."'
+  requiredEnemiesDead: 1
+  enemyTag: Enemy
+  blockedDialogueLines:
+  - '"Non puoi ancora passare! Sconfiggi tutti i nemici nel villaggio."'
+  passaggeBarrier: {fileID: 0}
   dialogueManager: {fileID: 0}

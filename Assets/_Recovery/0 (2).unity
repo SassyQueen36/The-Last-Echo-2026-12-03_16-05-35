@@ -1236,6 +1236,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SprouteEnemy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 7605079780483414293, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: walkSpeed
       value: 3.5
@@ -1327,6 +1331,7 @@ MonoBehaviour:
   _health: 100
   _isAlive: 1
   isInvicible: 0
+  isSlideInvincible: 0
   invincibilityTime: 0.25
 --- !u!1 &261618939
 GameObject:
@@ -1663,13 +1668,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 1732528181}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: passaggeBarrier
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'dialogueLines.Array.data[0]'
+      value: '"Impressionante... hai fatto il lavoro di un intero battaglione."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'dialogueLines.Array.data[1]'
+      value: '"Hai il rispetto della guardia reale."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: blockedDialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'blockedDialogueLines.Array.data[0]'
+      value: "\"Fermo, viaggiatore! Non possiamo abbandonare il posto di guardia finch\xE8 quelle creature si aggirano nel villaggio. \""
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'blockedDialogueLines.Array.data[1]'
+      value: "\"Fai attenzione l\xE0 fuori.\""
+      objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 84.65
+      value: 83.06
       objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.94
+      value: -4.98
       objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1702,6 +1739,14 @@ PrefabInstance:
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832554717742056199, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832554717742056199, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: patrolDistance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6011107316093821082, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_Name
@@ -2552,9 +2597,9 @@ PrefabInstance:
       propertyPath: dialogueManager
       value: 
       objectReference: {fileID: 1732528181}
-    - target: {fileID: 6533993822723355876, guid: f581db5ac6cf5a6448032e28f00357ba, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
+    - target: {fileID: 3604451137114856233, guid: f581db5ac6cf5a6448032e28f00357ba, type: 3}
+      propertyPath: passaggeBarrier
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7517206954972467107, guid: f581db5ac6cf5a6448032e28f00357ba, type: 3}
       propertyPath: m_Name
@@ -2651,6 +2696,10 @@ PrefabInstance:
       propertyPath: dialogueManager
       value: 
       objectReference: {fileID: 1732528181}
+    - target: {fileID: 2920569909725960744, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: passaggeBarrier
+      value: 
+      objectReference: {fileID: 1244802322}
     - target: {fileID: 7925817292710612060, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_Name
       value: Villager_ReGatto
@@ -2968,6 +3017,84 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 75.39, y: -13.95, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1244802322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1244802324}
+  - component: {fileID: 1244802323}
+  m_Layer: 0
+  m_Name: BloccoPassaggio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!61 &1244802323
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244802322}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.29742813, y: 4.474949}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5948563, y: 10.706987}
+  m_EdgeRadius: 0
+--- !u!4 &1244802324
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244802322}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 87.43, y: -2.79, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3297,6 +3424,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SprouteEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 7605079780483414293, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: walkSpeed
       value: 3.5
@@ -3388,6 +3519,7 @@ MonoBehaviour:
   _health: 100
   _isAlive: 1
   isInvicible: 0
+  isSlideInvincible: 0
   invincibilityTime: 0.25
 --- !u!1001 &1433917311
 PrefabInstance:
@@ -3397,13 +3529,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 1732528181}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: passaggeBarrier
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'dialogueLines.Array.data[0]'
+      value: '"Finalmente un po'' di pace... cominciavo a pensare che avrei dovuto passare la giornata a schivare radici e artigli."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'dialogueLines.Array.data[1]'
+      value: '"Parla pure con Re Gatto, ti sta aspettando."'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: blockedDialogueLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1590443909665076974, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: 'blockedDialogueLines.Array.data[0]'
+      value: '"Le nostre lame non bastano a tenerli a bada tutti. Se te la senti, dacci una mano a ripulire la zona!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 89.01
+      value: 84.54
       objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.94
+      value: -2.98
       objectReference: {fileID: 0}
     - target: {fileID: 3296669802603394822, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3441,13 +3601,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Villager_GattoCavaliere
       objectReference: {fileID: 0}
-    - target: {fileID: 9125011491108655110, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 9125011491108655110, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -8.34
+    - target: {fileID: 7025615065514764305, guid: 40ba965fc84d858498fd708a3f2b1719, type: 3}
+      propertyPath: m_FlipX
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3938,83 +4094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!1001 &1410596187001461200
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -47.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -13.54
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2004461081681929233, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2349480185335866691, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 22100000, guid: 8d9ee3ffabd34b54fbd4d5a3ca578f5b, type: 2}
-    - target: {fileID: 6300156195444521734, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_Size.x
-      value: 1.705
-      objectReference: {fileID: 0}
-    - target: {fileID: 6300156195444521734, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_Size.y
-      value: 2.56
-      objectReference: {fileID: 0}
-    - target: {fileID: 7312411218408878989, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_Name
-      value: Villager_GattoAnziano
-      objectReference: {fileID: 0}
-    - target: {fileID: 7312411218408878989, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_Layer
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 7312411218408878989, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d0bf2faa3c9148f4c8f53bf1da3b8559, type: 3}
 --- !u!1001 &1907393883550794207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4086,11 +4165,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 651063548841412469, guid: dbf825828d8d04743b14abccb144d49c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.767
+      value: 8.58
       objectReference: {fileID: 0}
     - target: {fileID: 651063548841412469, guid: dbf825828d8d04743b14abccb144d49c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8.4242
+      value: -8.47
       objectReference: {fileID: 0}
     - target: {fileID: 651063548841412469, guid: dbf825828d8d04743b14abccb144d49c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6549,11 +6628,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5636354899140260044, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.72
+      value: 53.59
       objectReference: {fileID: 0}
     - target: {fileID: 5636354899140260044, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.97
+      value: -6.01
       objectReference: {fileID: 0}
     - target: {fileID: 5636354899140260044, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6590,6 +6669,10 @@ PrefabInstance:
     - target: {fileID: 6388484110896078580, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: m_Name
       value: FlyingSproute
+      objectReference: {fileID: 0}
+    - target: {fileID: 6388484110896078580, guid: 50663e4216230704b887449322794bee, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 6735731376682727083, guid: 50663e4216230704b887449322794bee, type: 3}
       propertyPath: damageableHit.m_PersistentCalls.m_Calls.Array.size
@@ -6659,6 +6742,10 @@ PrefabInstance:
     - target: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
       propertyPath: m_Name
       value: SprouteEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527730363195092197, guid: e3683d7b0ab21a64ea622ded222b7eeb, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6779,6 +6866,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5404835864816805312, guid: 7baf2474b16479d4387cc7e8036e841d, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105245796916988118, guid: 7baf2474b16479d4387cc7e8036e841d, type: 3}
+      propertyPath: m_MatchWidthOrHeight
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9089459497903364218, guid: 7baf2474b16479d4387cc7e8036e841d, type: 3}
@@ -6932,9 +7023,9 @@ SceneRoots:
   - {fileID: 495640921}
   - {fileID: 1100947749}
   - {fileID: 1059603429}
-  - {fileID: 1410596187001461200}
   - {fileID: 4597701780487607211}
   - {fileID: 747859447}
   - {fileID: 1169177900}
   - {fileID: 1164431159}
   - {fileID: 1999845583096851222}
+  - {fileID: 1244802324}
