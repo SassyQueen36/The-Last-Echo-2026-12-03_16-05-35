@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     private bool isGameOver = false;
     private int playerLayer;
     private int enemyLayer;
+    private bool isPointerOverUI;
+    private float originalGravityScale = 1f;
 
     // calcola la velocità attuale in base a cosa sta facendo il player
     public float CurrentMoveSpeed
@@ -137,6 +139,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        originalGravityScale = rb.gravityScale; // salvo il valore originale della gravità del player
         animator = GetComponent<Animator>();
         touchingD = GetComponent<Touching_Directions>();
         damageable = GetComponent<Damageable>();
@@ -151,7 +154,8 @@ public class PlayerController : MonoBehaviour
     }
 
     private void Update()
-    {
+    {   isPointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
         if (!IsAlive && !isGameOver)
         {
             isGameOver = true;
@@ -180,20 +184,36 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // se sta prendendo danno non sovrascrivo la spinta del knockback
-        if (!damageable.isHit)
+        if (!IsAlive || DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
         {
-            rb.linearVelocity = new Vector2(moveInput.x * CurrentMoveSpeed, rb.linearVelocity.y);
-        }
-        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
-
-        if(!IsAlive ||DialogueManager.IsDialogueOpen || InventoryUI.OpenInventory)
-        {
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y); // setto la velocità a 0 se ci sono dialoghi o l'inventario aperto
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             isMoving = false;
             isRunning = false;
+            animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
             return;
         }
+
+        // Se sta prendendo danno non sovrascrivo la spinta del knockback
+        if (!damageable.isHit)
+        {
+            float targetX = moveInput.x * CurrentMoveSpeed;
+            float targetY = rb.linearVelocity.y;
+
+            // Se è a terra e fermo, spegne la gravità così non scivola giù dalla salita, e spegne la gravità
+            if (touchingD.isGround && moveInput.x == 0 && rb.linearVelocity.y <= 0.1f)
+            {
+                rb.gravityScale = 0f;
+                targetY = 0f;
+            }
+            else
+            {
+                rb.gravityScale = originalGravityScale; 
+            }
+
+            rb.linearVelocity = new Vector2(targetX, targetY);
+        }
+
+        animator.SetFloat(AnimationStrings.yVelocity, rb.linearVelocityY);
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -261,7 +281,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {   
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        if (isPointerOverUI)
         {
             return; // ignora l'attacco 
         }

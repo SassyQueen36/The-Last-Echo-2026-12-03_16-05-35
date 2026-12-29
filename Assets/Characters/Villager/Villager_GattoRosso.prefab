@@ -208,5 +208,10 @@ MonoBehaviour:
   villagerName: Contadino
   portrait: {fileID: 1134512792, guid: b34a73ce4b1bd174282e3d650715a75d, type: 3}
   dialogueLines:
-  - '"Aiutatemi ci sono dei mostri!"'
+  - "\"Grazie al cielo ce l'hai fatta, ora il villaggio \xE8 finalmente al sicuro!\""
+  requiredEnemiesDead: 1
+  enemyTag: Enemy
+  blockedDialogueLines:
+  - '"Aiutami ci sono dei mostri!"'
+  passaggeBarrier: {fileID: 0}
   dialogueManager: {fileID: 0}

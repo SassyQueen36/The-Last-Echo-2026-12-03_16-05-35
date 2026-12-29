@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1393170485197577152, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 87.72682
+      value: 89.01
       objectReference: {fileID: 0}
     - target: {fileID: 1393170485197577152, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.29892
+      value: -2.94
       objectReference: {fileID: 0}
     - target: {fileID: 1393170485197577152, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_LocalPosition.z
@@ -56,13 +56,29 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: daa0f148c488b254ebdff9e702b6cfb4, type: 2}
+    - target: {fileID: 2920569909725960744, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: portrait
+      value: 
+      objectReference: {fileID: 2018948915, guid: b09acb25eed3d6747ba4b61f8161475b, type: 3}
+    - target: {fileID: 2920569909725960744, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: villagerName
+      value: Cavaliere
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920569909725960744, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: dialogueLines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920569909725960744, guid: 56860ab5712a4254d8ff691576038341, type: 3}
+      propertyPath: blockedDialogueLines.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4627196889472679104, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.22
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 4627196889472679104, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.06
+      value: -8.34
       objectReference: {fileID: 0}
     - target: {fileID: 6452085542829823687, guid: 56860ab5712a4254d8ff691576038341, type: 3}
       propertyPath: m_Size.x
