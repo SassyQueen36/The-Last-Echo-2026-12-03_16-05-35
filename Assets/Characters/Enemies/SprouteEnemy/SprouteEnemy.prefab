@@ -528,8 +528,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72763eff3ebf2c346a71df1cc2a2be93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTopBounce
-  bounceForceX: 5
-  bounceForceY: 4
+  slideSpeedX: 8
+  hopSpeedY: 3
 --- !u!1 &8239726359548753949
 GameObject:
   m_ObjectHideFlags: 0
