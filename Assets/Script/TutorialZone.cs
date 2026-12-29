@@ -33,11 +33,11 @@ public class TutorialZone : MonoBehaviour
         if (DialogueManager.IsDialogueOpen)
         {
             // se il dialogo è aperto
-            if(activeZone == this || !isCompleted)
+            if (activeZone == this)
             // e se la zon del tutorial non è completa 
             {
                 ForceHide(); // forzo la chiusura per lasciare lo spazio al dialogo
-                if(activeZone == this) activeZone = null;
+                activeZone = null;
             }
             return;
         }
