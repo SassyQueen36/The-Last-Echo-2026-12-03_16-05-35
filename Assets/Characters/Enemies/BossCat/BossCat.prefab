@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.41865, y: -5.50143, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_LocalScale: {x: -1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7943701692265811182}
@@ -215,6 +215,9 @@ MonoBehaviour:
   stunDuration: 3
   flashColor: {r: 1, g: 0.8, b: 0.2, a: 1}
   destroyDelay: 2
+  isFightStarted: 0
+  bossHealthBar: {fileID: 0}
+  exitTeleportZone: {fileID: 0}
 --- !u!114 &4438924709825799573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,10 +524,14 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0, y: 1}
+    - - {x: 0.65563583, y: 0.9202944}
+      - {x: 0.15606818, y: 1.159227}
+      - {x: -0.17420703, y: 1.1206045}
       - {x: 0.44278795, y: -0.11985859}
+      - {x: 1.0642292, y: -0.2145303}
       - {x: 0.35574198, y: -0.5516916}
       - {x: 0.58778536, y: -0.80901694}
+      - {x: 1.3768513, y: -0.41037562}
       - {x: 1.3852816, y: -0.2125954}
-      - {x: 0.9510565, y: 0.30901712}
+      - {x: 1.2525675, y: 0.48322386}
   m_UseDelaunayMesh: 1
