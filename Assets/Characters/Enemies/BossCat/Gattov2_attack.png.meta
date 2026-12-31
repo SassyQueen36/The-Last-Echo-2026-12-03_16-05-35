@@ -1,0 +1,472 @@
+fileFormatVersion: 2
+guid: ebe9d653e6006d74f92a026593dee009
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gattov2_attack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 288
+        height: 174
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06e4819d297364b449045813d422f76b
+      internalID: 1945707659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_1
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 200
+        width: 288
+        height: 174
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d843ee8ca2b12a947b36cd21e88914d3
+      internalID: -2118927650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 200
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c1139827d9544146a787a4edfe15e98
+      internalID: 1943850682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_3
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 200
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.43248641, y: 0.45078245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb28491d441f35943b7b90691e370e5e
+      internalID: -278454983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_4
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 198
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffaaeea09142f3c42bf5f5377fd76c90
+      internalID: 557264231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_5
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 195
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cb9f55659bb63e499c6acf68cf782e5
+      internalID: 513931819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_6
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 198
+        width: 288
+        height: 185
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95804a8955820e04e869e7d1abaf06e5
+      internalID: -595404868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_7
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 196
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68055290211401f4e896401e348ebb3c
+      internalID: -698978951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_8
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 199
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d977d0db30f474aa19d48d80bfdd13
+      internalID: 1402613290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_9
+      rect:
+        serializedVersion: 2
+        x: 2590
+        y: 198
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 914f682a9b9d2a549be77536145b5d67
+      internalID: 476497328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_10
+      rect:
+        serializedVersion: 2
+        x: 2878
+        y: 198
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e413f6258317b40a4438080df70d23
+      internalID: 1567796058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 196
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0d25d60707603c4884ea24dac28bb61
+      internalID: -27389044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 195
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaba37c54d866cd4c9671569b824d5b9
+      internalID: -1889445007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gattov2_attack_13
+      rect:
+        serializedVersion: 2
+        x: 3744
+        y: 195
+        width: 288
+        height: 180
+      alignment: 9
+      pivot: {x: 0.47, y: 0.44}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ce1fae9a606bb4183d89d3a1f34c0f
+      internalID: -454609313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: daa072fb7fc88914a9e7de5cfacf43ff
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":16.0,"y":1.0},"gridSpriteSize":{"x":288.0,"y":768.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.4699999988079071,"y":0.4399999976158142},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Gattov2_attack_0: 1945707659
+      Gattov2_attack_1: -2118927650
+      Gattov2_attack_10: 1567796058
+      Gattov2_attack_11: -27389044
+      Gattov2_attack_12: -1889445007
+      Gattov2_attack_13: -454609313
+      Gattov2_attack_14: 1804544662
+      Gattov2_attack_15: -265173523
+      Gattov2_attack_2: 1943850682
+      Gattov2_attack_3: -278454983
+      Gattov2_attack_4: 557264231
+      Gattov2_attack_5: 513931819
+      Gattov2_attack_6: -595404868
+      Gattov2_attack_7: -698978951
+      Gattov2_attack_8: 1402613290
+      Gattov2_attack_9: 476497328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
