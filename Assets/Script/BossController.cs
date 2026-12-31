@@ -84,7 +84,10 @@ public class BossController : MonoBehaviour
         if (damageable != null)
         {
             lastKnownHealth = damageable.Health;
+            damageable.isSlideInvincible = !isFightStarted;
         }
+
+        anim.SetBool("isHalfLife", false);
     }
 
     private void Update()
@@ -162,6 +165,7 @@ public class BossController : MonoBehaviour
         isFightStarted = true;
         if (damageable != null)
         {
+            damageable.isSlideInvincible = false;
             lastKnownHealth = damageable.Health;
         }
     }
@@ -200,6 +204,9 @@ public class BossController : MonoBehaviour
             isPhase2 = true;
             isRunningBurst = true;
             stateTimer = runBurstDuration;
+
+            // Attiva la booleana nell'Animator per le animazioni della Fase 2
+            anim.SetBool("isHalfLife", true);
         }
     }
 
@@ -278,6 +285,8 @@ public class BossController : MonoBehaviour
         isStunned = true;
         isAttacking = false;
         isRecovering = false;
+        anim.ResetTrigger("attackArea");
+        anim.ResetTrigger("attackNormal");
         anim.SetBool("isStunned", true);
 
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
@@ -305,6 +314,8 @@ public class BossController : MonoBehaviour
 
     public void EndAttack()
     {
+        if (isStunned) return;
+
         isAttacking = false;
 
         float recovery = lastAttackWasArea ? areaAttackRecovery : normalAttackRecovery;

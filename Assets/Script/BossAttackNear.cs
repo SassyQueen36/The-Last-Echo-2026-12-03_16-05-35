@@ -7,10 +7,30 @@ public class BossAttackNear : MonoBehaviour
     public Vector2 knockBack = new Vector2(3f, 3f);
 
     private bool hasHitThisActivation = false;
+    private Collider2D attackCollider;
+    private bool wasColliderEnabled = false;
+
+    private void Awake()
+    {
+        attackCollider = GetComponent<Collider2D>();
+    }
 
     private void OnEnable()
     {
         hasHitThisActivation = false;
+    }
+
+    private void Update()
+    {
+        if (attackCollider == null) return;
+
+        // Appena l'animazione riaccende il BoxCollider2D, resetta il flag
+        if (attackCollider.enabled && !wasColliderEnabled)
+        {
+            hasHitThisActivation = false;
+        }
+
+        wasColliderEnabled = attackCollider.enabled;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
