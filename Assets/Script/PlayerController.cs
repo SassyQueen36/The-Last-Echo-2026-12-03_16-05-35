@@ -23,6 +23,8 @@ public class PlayerController : MonoBehaviour
     public TMP_Text arrowCountText;
     private float nextBowTime = 0f; // serve per evitare lo spam delle frecce
 
+    private Vector2 savedArrowDir = Vector2.right; // direzione della freccia
+
     Damageable damageable;
     Touching_Directions touchingD;
 
@@ -398,6 +400,7 @@ public class PlayerController : MonoBehaviour
         if (context.started && IsAlive && CanMove && Time.time >= nextBowTime && currentArrows > 0)
         {
             nextBowTime = Time.time + bowCooldown;
+            savedArrowDir = isFacingRight ? Vector2.right : Vector2.left; // salvo la direzione della freccia
             animator.SetTrigger("rangedAttack");
         }
     }
@@ -413,11 +416,11 @@ public class PlayerController : MonoBehaviour
         currentArrows--; // scalo la freccia solo quando la spara davvero
         UpdateArrowUI();
         GameObject proj = Instantiate(projectilePrefab, launchPoint.position, Quaternion.identity);
-        Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
+        // Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
 
         if (proj.TryGetComponent(out PlayerProjectile projectile))
         {
-            projectile.Initialize(dir);
+            projectile.Initialize(savedArrowDir); // passo la direzione salvata al momento dell'attacco
         }
     }
 
