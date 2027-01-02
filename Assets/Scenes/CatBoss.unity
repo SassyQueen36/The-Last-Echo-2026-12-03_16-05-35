@@ -324,6 +324,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5734207891438861716, guid: 0cd56a2340083a749afcc48bc469460f, type: 3}
+      propertyPath: stunDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734207891438861716, guid: 0cd56a2340083a749afcc48bc469460f, type: 3}
       propertyPath: bossHealthBar
       value: 
       objectReference: {fileID: 750685772}
